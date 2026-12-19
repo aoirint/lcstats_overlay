@@ -17,9 +17,7 @@ Open LCStats Relay on the game PC if it isn't already running. Select
 
 ## 3. Start and finish a day
 
-Open OBS Studio on the stream PC and select the scene with the overlay. If
-OBS is set up to use the [local server](initial-setup.md#open-the-overlay-through-a-local-server),
-start the server first.
+Open OBS Studio on the stream PC and select the scene with the overlay.
 
 Start a day in Lethal Company and finish it with Relay still connected.
 LCStatsTracker sends that day's stats to Relay at the end of the day.

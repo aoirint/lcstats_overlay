@@ -182,10 +182,8 @@ platforms, see [Install and run](https://github.com/aoirint/lcstats_relay#instal
    `index.html` from the extracted folder. Set **Width** to 720 and
    **Height** to 120.
 
-If you see **CONFIG ERROR**, first check that `config.json` is next to
-`index.html` and that the spreadsheet ID is still in quotation marks. If
-OBS still can't read the file, see [Open the overlay through a local
-server](#open-the-overlay-through-a-local-server).
+If you see **CONFIG ERROR**, check that `config.json` is next to
+`index.html` and that the spreadsheet ID is still in quotation marks.
 
 ## 5. Verify your first session
 
@@ -225,17 +223,3 @@ them. If it shows `#REF!`, check the run spreadsheet URL in the formula and
 the **Allow access** step. If `Value` is correct but OBS isn't, check the
 spreadsheet ID in `config.json`, the `Value` tab name, and whether the
 display spreadsheet's **General access** is **Anyone with the link > Viewer**.
-
-## Open the overlay through a local server
-
-Use this only if OBS can't open the overlay as a local file. On the stream PC,
-install [Python](https://www.python.org/downloads/) if needed. Open a terminal
-in the folder you extracted in step 4 and run:
-
-```sh
-python -m http.server --bind 127.0.0.1 8000
-```
-
-In the OBS source settings, turn off **Local file** and enter
-`http://127.0.0.1:8000/index.html` in **URL**. Keep the terminal open while
-using the overlay.
