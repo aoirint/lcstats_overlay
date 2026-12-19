@@ -36,9 +36,10 @@
     </g>
     <g font-weight="700" font-size="18">
       <text x="42" y="85">Lethal Company</text>
-      <text x="42" y="261">LCStats Relay</text>
+      <text x="42" y="245">LCStats Relay</text>
       <text x="42" y="375">Local archive files</text>
     </g>
+    <text x="42" y="272" font-size="12">github.com/aoirint/lcstats_relay</text>
     <text x="42" y="108" font-size="14">Day ended · Quota 1, Day 2</text>
     <rect x="42" y="124" width="198" height="32" rx="6" fill="#e7eef7"/>
     <text x="54" y="145" font-size="14" font-weight="700">LCStatsTracker</text>
@@ -56,7 +57,8 @@
 
     <!-- Apps Script and the two Sheets tables. -->
     <rect x="355" y="216" width="368" height="78" rx="12" fill="#fff" stroke="#bccbd9" stroke-width="1.5"/>
-    <text x="371" y="261" font-size="18" font-weight="700">Google Apps Script</text>
+    <text x="371" y="245" font-size="18" font-weight="700">Google Apps Script</text>
+    <text x="371" y="272" font-family="monospace" font-size="14">code.gs</text>
     <rect x="355" y="346" width="368" height="173" rx="12" fill="#fff" stroke="#a9c5b9" stroke-width="1.5"/>
     <text x="371" y="375" font-size="18" font-weight="700">Google Sheets</text>
 
