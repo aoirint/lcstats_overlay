@@ -2,12 +2,6 @@
 
 Configure the Apps Script web app to receive LCStats Relay statistics and write them to Google Sheets.
 
-> [!IMPORTANT]
-> The current receiver calls `getActiveSpreadsheet()` to find the destination.
-> [Google documents that this method is unavailable in a deployed web app](https://developers.google.com/apps-script/guides/bound#special_methods).
-> A fresh deployment needs the receiver to open the destination explicitly
-> before you can verify data delivery.
-
 ## Prepare the destination
 
 Create a private spreadsheet with a `Config` tab and a tab for incoming runs.
@@ -43,6 +37,10 @@ Use a versioned `/exec` deployment for normal operation.
 
 See Google's [Web Apps guide](https://developers.google.com/apps-script/guides/web) and
 [Properties Service guide](https://developers.google.com/apps-script/guides/properties) for deployment and property details.
+
+The receiver uses `getActiveSpreadsheet()` to find the destination.
+[Google does not guarantee this behavior for web apps](https://developers.google.com/apps-script/guides/bound#special_methods),
+so it may stop working.
 
 ## Continue to OBS
 
