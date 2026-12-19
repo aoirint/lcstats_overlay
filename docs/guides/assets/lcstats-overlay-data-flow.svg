@@ -82,11 +82,14 @@
     </g>
   </g>
 
-  <rect x="328" y="261" width="184" height="94" rx="6" fill="#edf4fc"/>
-  <g font-family="system-ui, sans-serif" font-size="12" fill="#172b41">
-    <text x="340" y="286" fill="#325b8a" font-weight="700">Saved on this computer</text>
-    <text x="340" y="310">Day 1</text>
-    <text x="340" y="334">Day 2</text>
+  <g fill="#f1f8f3" stroke="#c2d9ca">
+    <rect x="328" y="261" width="184" height="94" rx="6"/>
+    <path d="M328 287H512M328 309H512M328 331H512M379 261V355"/>
+  </g>
+  <g fill="#234235" font-family="monospace" font-size="11">
+    <text x="335" y="278">Day</text><text x="388" y="278">Stats</text>
+    <text x="335" y="303">1</text><text x="388" y="303">Saved</text>
+    <text x="335" y="325">2</text><text x="388" y="325">Saved</text>
   </g>
 
   <g transform="translate(0 -20)">
