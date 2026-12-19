@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="667"
-     viewBox="0 0 1036 667" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="615"
+     viewBox="0 0 1036 615" role="img" aria-labelledby="title desc">
   <title id="title">LCStats Overlay setup at a glance</title>
   <desc id="desc">On your Game PC, the LCStatsTracker mod sends stats to
     LCStats Relay at the end of each day. Relay saves a file for each day on that PC before
@@ -12,7 +12,7 @@
       <path d="M0 0 8 4 0 8Z" fill="#466783"/>
     </marker>
   </defs>
-  <rect width="1036" height="667" rx="18" fill="#f3f6fa"/>
+  <rect width="1036" height="615" rx="18" fill="#f3f6fa"/>
 
   <!-- Environment boundaries; arrows between them show where stats travel. -->
   <g stroke="#adbdcd" stroke-width="1.5">
@@ -166,9 +166,5 @@
       <text x="67" y="313">Configure</text>
       <text x="172" y="313">Connect</text>
     </g>
-    <rect x="320" y="613" width="396" height="38" rx="9" fill="#fff" stroke="#adbdcd"/>
-    <circle cx="343" cy="632" r="10" fill="#dce8f6" stroke="#a9bfd6"/>
-    <text x="343" y="636" font-size="11" font-weight="700" text-anchor="middle">8</text>
-    <text x="361" y="637" font-size="15" font-weight="600">Check the archive, Run sheet, and OBS</text>
   </g>
 </svg>
