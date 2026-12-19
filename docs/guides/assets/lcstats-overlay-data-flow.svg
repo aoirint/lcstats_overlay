@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="574"
-     viewBox="0 0 1036 574" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="614"
+     viewBox="0 0 1036 614" role="img" aria-labelledby="title desc">
   <title id="title">LCStats Overlay setup at a glance</title>
   <desc id="desc">On your Game PC, the LCStatsTracker mod sends stats to
     LCStats Relay at the end of each day. Relay saves a file for each day on that PC before
@@ -12,7 +12,7 @@
       <path d="M0 0 8 4 0 8Z" fill="#466783"/>
     </marker>
   </defs>
-  <rect width="1036" height="574" rx="18" fill="#f3f6fa"/>
+  <rect width="1036" height="614" rx="18" fill="#f3f6fa"/>
 
   <!-- Environment boundaries; arrows between them show where stats travel. -->
   <g stroke="#adbdcd" stroke-width="1.5">
@@ -100,11 +100,9 @@
       <text x="557" y="495">Clear</text><text x="644" y="495">58.3 %</text>
     </g>
 
-    <rect x="778" y="213" width="232" height="62" rx="9" fill="#fff" stroke="#adbdcd"/>
-    <text x="792" y="239" font-size="16" font-weight="600">Create the run sheet
-      <tspan x="792" dy="20">and the Value sheet</tspan>
-    </text>
-    <path d="M778 244H752V328H692V346" fill="none" stroke="#8399ac" stroke-width="1.2"/>
+    <path d="M539 519V554" fill="none" stroke="#8399ac" stroke-width="1.2"/>
+    <rect x="385" y="554" width="308" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
+    <text x="539" y="582" font-size="16" font-weight="600" text-anchor="middle">Create the run sheet and the Value sheet</text>
 
     <!-- The OBS preview uses the same values as the Value sheet. -->
     <rect x="793" y="346" width="217" height="201" rx="12" fill="#fff" stroke="#bccbd9" stroke-width="1.5"/>
