@@ -39,7 +39,7 @@
       <text x="42" y="245">LCStats Relay</text>
       <text x="42" y="375">Local archive files</text>
     </g>
-    <text x="42" y="272" font-size="12">github.com/aoirint/lcstats_relay</text>
+    <text x="42" y="272" font-size="11">https://github.com/aoirint/lcstats_relay</text>
     <text x="42" y="108" font-size="14">Day ended · Quota 1, Day 2</text>
     <rect x="42" y="124" width="198" height="32" rx="6" fill="#e7eef7"/>
     <text x="54" y="145" font-size="14" font-weight="700">LCStatsTracker</text>
