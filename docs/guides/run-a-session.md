@@ -21,8 +21,11 @@ Open OBS Studio on the stream PC and select the scene with the overlay.
 Start a day in Lethal Company and finish it with Relay still connected.
 LCStatsTracker sends that day's stats to Relay at the end of the day.
 
-## 4. Update the OBS overlay
+## 4. Copy the summary values to the display spreadsheet
 
 Copy the four calculated values from the private spreadsheet's `Summary` tab
 into column B of the display spreadsheet's `Value` tab, next to their matching
-keys. OBS reads the values from that tab.
+keys.
+
+The overlay refreshes automatically from the `Value` tab. You don't need to
+refresh the browser source in OBS.
