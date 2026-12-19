@@ -58,14 +58,11 @@ Name. This license is available with a FAQ at http://scripts.sil.org/OFL.
 - Source: [aoirint/skills](https://github.com/aoirint/skills), selected Skill
   directories under `.apm/skills/`
 - Pinned commit:
-  [`d7e4e238f6aa4f80b1be13194a0e291bc18aef0f`](https://github.com/aoirint/skills/tree/d7e4e238f6aa4f80b1be13194a0e291bc18aef0f)
+  [`91f76e10efe006b1fdfc7656fad36114d6ba85e8`](https://github.com/aoirint/skills/tree/91f76e10efe006b1fdfc7656fad36114d6ba85e8)
 - Deployed paths: selected directories under `.agents/skills/`, as recorded in
   `apm.lock.yaml`
 - License: MIT; see the
-  [upstream license](https://github.com/aoirint/skills/blob/d7e4e238f6aa4f80b1be13194a0e291bc18aef0f/LICENSE)
+  [upstream license](https://github.com/aoirint/skills/blob/91f76e10efe006b1fdfc7656fad36114d6ba85e8/LICENSE)
 - Copyright: Copyright (c) 2026 aoirint
-- Notice: the selected Skill directories contain no additional copyright or
-  NOTICE files.
-- Cooldown: the maintainer requested immediate adoption of this exact direct
-  `aoirint/skills` commit. This exception waives only its waiting period;
-  dependencies remain subject to independent review and cooldown.
+- Notice: APM deploys the upstream MIT license with each selected Skill. The
+  upstream Skill directories contain no additional copyright or NOTICE files.
