@@ -96,21 +96,24 @@ formulas exclude runs on `71 Gordion`.
 )
 ```
 
-### Create the display spreadsheet
+### Create and link the display spreadsheet
 
-Create a separate spreadsheet with a tab named `Value`. Enter the keys and sample
-values in `A1:B4` to test the OBS display before playing:
+Create a separate spreadsheet with a tab named `Value`. In `Value!A1`, enter
+the formula below. Replace `RUN_SPREADSHEET_URL` with the URL of your private
+run spreadsheet.
 
-| Column A | Column B |
-| --- | --- |
-| Ship Total | 1234 |
-| Q1 Avg/Med | 100/100 |
-| Q2+ Avg/Med | 200/200 |
-| Clear | 58.3 % |
+```text
+=IMPORTRANGE("RUN_SPREADSHEET_URL", "Summary!A1:B4")
+```
 
-Set sharing on the display spreadsheet to **Anyone with the link > Viewer** so
-OBS can read it. Keep the entire run spreadsheet private, including its raw
-JSON and player data. Save the display spreadsheet ID for step 4.
+When Google Sheets prompts you, select **Allow access**. The four labels and
+their calculated values appear in columns A and B.
+
+Share only the display spreadsheet as **Anyone with the link > Viewer**. Keep
+the run spreadsheet private. Restrict editing of the display spreadsheet to
+people already allowed to access the private run data: [editors can import other ranges from the linked spreadsheet](https://support.google.com/docs/answer/3093340).
+
+Save the display spreadsheet ID for step 4.
 
 ## 2. Deploy and configure Google Apps Script
 
@@ -146,9 +149,9 @@ fields. Save the settings, but do not start the connection yet.
    to `config.json`. Replace `YOUR_SPREADSHEET_ID_HERE` with the ID of the
    **display** spreadsheet. It's the part of its URL between `/d/` and `/edit`.
 3. In OBS Studio, add `index.html` as a **Browser Source** using **Local file**.
-   Start with a width of 720 and a height of 120. Check that the sample values
-   appear in the preview. The overlay shows `Q2+ Avg/Med`, or `Q1 Avg/Med` when
-   `Q2+ Avg/Med` is `-`.
+   Start with a width of 720 and a height of 120. Check that the values
+   from the `Value` tab appear in the preview. The overlay shows `Q2+ Avg/Med`,
+   or `Q1 Avg/Med` when `Q2+ Avg/Med` is `-`.
 
 If OBS cannot load `config.json` from a local file, run this command in the
 extracted folder with Python installed:
@@ -187,11 +190,12 @@ value: average and clear-rate formulas exclude `71 Gordion`.
 ### OBS preview
 
 The preview shows the values from the display spreadsheet's `Value` tab.
-If it still shows the sample values, check whether column B has changed and
-whether `config.json` points to the right display spreadsheet. The overlay does
-not transfer values from `Summary` to `Value`. If the preview is blank or shows
-an error, check the `Value` tab name, the keys in column A, and the display
-spreadsheet's viewer sharing.
+If those values don't match the private `Summary` tab yet, allow time for
+Google Sheets to import the update. If `Value` shows `#REF!`, check that the
+import points to the run spreadsheet and that access was granted in step 1.
+If the values are correct in `Value` but not in OBS, check that `config.json`
+points to the display spreadsheet, the tab is named `Value`, and the display
+spreadsheet is shared with viewers.
 For a `CONFIG ERROR`, check that `config.json` is valid JSON next to
 `index.html`; use [the local web server in step 4](#4-set-up-obs-studio) if
 OBS can't read it as a local file.

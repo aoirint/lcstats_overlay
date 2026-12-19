@@ -24,5 +24,6 @@ LCStatsTracker sends that day's stats to Relay at the end of the day.
 ## After the day ends
 
 Relay saves a local copy of the day's stats and sends them to the run
-spreadsheet. The `Summary` tab recalculates from the new row. The OBS overlay
-refreshes automatically when the display spreadsheet's `Value` tab changes.
+spreadsheet. Google Sheets recalculates the summary and imports it into the
+display spreadsheet's `Value` tab. OBS automatically shows the updated values
+once the import arrives.

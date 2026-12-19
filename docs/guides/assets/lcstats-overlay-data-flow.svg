@@ -4,8 +4,8 @@
   <desc id="desc">On your Game PC, the LCStatsTracker mod sends stats to
     LCStats Relay at the end of each day. Relay saves a local JSON file for each day before
     sending the stats to the Apps Script web app in your Google Account. The
-    web app adds a row to the Google Sheets run sheet. The separate display spreadsheet's
-    Value sheet holds the calculated values shown on stream. OBS on your Stream PC reads that sheet
+    web app adds a row to the Google Sheets run sheet. Google Sheets imports calculated values from the private spreadsheet
+    into the separate Value sheet. OBS on your Stream PC reads that sheet
     and displays the statistics on stream.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
@@ -137,13 +137,13 @@
       <path d="M724 449H788"/>
     </g>
     <path d="M489 449H544" fill="none" stroke="#466783" stroke-width="2"
-          stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+          marker-end="url(#arrow)"/>
     <g fill="#395873" font-size="12" font-weight="600">
       <text x="152" y="195">Send stats</text>
       <text x="152" y="331">Save stats</text>
       <text x="303" y="244" text-anchor="middle">Send stats</text>
       <text x="550" y="339">Save stats</text>
-      <text x="518" y="420" text-anchor="middle">Transfer<tspan x="518" dy="14">values</tspan></text>
+      <text x="518" y="420" text-anchor="middle">Import<tspan x="518" dy="14">values</tspan></text>
       <text x="756" y="420" text-anchor="middle">Display<tspan x="756" dy="14">values</tspan></text>
     </g>
   </g>
