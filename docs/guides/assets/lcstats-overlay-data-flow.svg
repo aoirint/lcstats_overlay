@@ -100,6 +100,12 @@
       <text x="557" y="495">Clear</text><text x="644" y="495">58.3 %</text>
     </g>
 
+    <rect x="778" y="213" width="232" height="62" rx="9" fill="#fff" stroke="#adbdcd"/>
+    <text x="792" y="239" font-size="16" font-weight="600">Create the run sheet
+      <tspan x="792" dy="20">and the Value sheet</tspan>
+    </text>
+    <path d="M778 244H752V328H692V346" fill="none" stroke="#8399ac" stroke-width="1.2"/>
+
     <!-- The OBS preview uses the same values as the Value sheet. -->
     <rect x="793" y="346" width="217" height="201" rx="12" fill="#fff" stroke="#bccbd9" stroke-width="1.5"/>
     <text x="809" y="375" font-size="18" font-weight="700">OBS browser source</text>
