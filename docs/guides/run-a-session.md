@@ -29,4 +29,4 @@ LCStatsTracker sends that day's stats to Relay at the end of the day.
   the summary formulas include it.
 - Copy the four calculated values into column B of the display spreadsheet's
   `Value` tab, next to their matching keys. Check that the
-  [OBS preview](set-up-obs-overlay.md#check-the-display) updates to match.
+  OBS preview updates to match.

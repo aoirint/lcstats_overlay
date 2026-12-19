@@ -13,7 +13,7 @@ Follow [Initial setup](docs/guides/initial-setup.md) once, then
 
 The receiver will not accept writes until you configure its script token.
 Keep the token and raw run data private. See
-[Deploy the Google Apps Script web app](docs/guides/deploy-google-apps-script-web-app.md).
+[Deploy and configure Google Apps Script](docs/guides/initial-setup.md#2-deploy-and-configure-google-apps-script).
 
 ## Documentation
 

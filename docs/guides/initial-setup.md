@@ -1,29 +1,134 @@
 # Initial setup
 
-Complete steps 1–4 once. Then follow [Run a session](run-a-session.md)
-for steps 5–8. The diagram uses the same step numbers.
+Complete steps 1–4 once. Then follow [Run a session](run-a-session.md) for
+steps 5–8. The diagram uses the same step numbers.
 
 ![The eight setup steps span the game PC, Google Account, and stream PC. Step 8 checks the archive, run sheet, and OBS.](assets/lcstats-overlay-data-flow.svg)
 
 ## 1. Create the Google Sheets
 
-Create the [run spreadsheet and its `Config` tab](deploy-google-apps-script-web-app.md#prepare-the-destination).
-In `Config!B1`, enter the name of the tab that receives runs. In a summary tab
-in the same spreadsheet, enter the four [keys](set-up-obs-overlay.md#spreadsheet-format)
-in column A and the matching [formulas](set-up-obs-overlay.md#spreadsheet-functions)
-in column B. Keep the run spreadsheet private.
+### Create the run spreadsheet
 
-Create a separate display spreadsheet with a tab named `Value`. Fill columns
-A and B with the [keys and sample values](set-up-obs-overlay.md#spreadsheet-format).
-Share only that spreadsheet with [viewer access for OBS](set-up-obs-overlay.md#privacy-and-publication)
-and keep its ID for step 4.
+Create a private spreadsheet with a `Config` tab and a tab for incoming runs.
+Choose a name for the run tab and enter it in `Config!B1`. Add these headers to
+the run tab's first row, in this order:
+
+| A | B | C | D | E | F | G | H | I | J | K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Quota Number | Day | Moon | Collected | Total | Gift Extra | Lost | Sold | New Quota | Received At | Json |
+
+### Add the summary formulas
+
+In the same private spreadsheet, add a tab named `Summary`. In `A1:A4`, enter
+`Ship Total`, `Q1 Avg/Med`, `Q2+ Avg/Med`, and `Clear` in that order. Paste the
+formulas below into `B1:B4`.
+
+`Q1` means quota 1 and `Q2+` means quota 2 or later. The average and clear-rate
+formulas exclude runs on `71 Gordion`.
+
+#### Ship Total (`B1`)
+
+```text
+=IFERROR(
+  SUM(INDIRECT("'" & Config!B1 & "'!D:D"))
+  + SUM(INDIRECT("'" & Config!B1 & "'!F:F"))
+  - SUM(INDIRECT("'" & Config!B1 & "'!G:G"))
+  - SUM(INDIRECT("'" & Config!B1 & "'!H:H")),
+  "-"
+)
+```
+
+#### Q1 Avg/Med (`B2`)
+
+```text
+=IFERROR(
+  LET(
+    values,
+      FILTER(
+        INDIRECT("'" & Config!B1 & "'!D:D"),
+        INDIRECT("'" & Config!B1 & "'!A:A") = 1,
+        INDIRECT("'" & Config!B1 & "'!C:C") <> "71 Gordion",
+        ISNUMBER(INDIRECT("'" & Config!B1 & "'!D:D"))
+      ),
+    FLOOR(AVERAGE(values)) & "/" & FLOOR(MEDIAN(values))
+  ),
+  "-"
+)
+```
+
+#### Q2+ Avg/Med (`B3`)
+
+```text
+=IFERROR(
+  LET(
+    values,
+      FILTER(
+        INDIRECT("'" & Config!B1 & "'!D:D"),
+        INDIRECT("'" & Config!B1 & "'!A:A") >= 2,
+        INDIRECT("'" & Config!B1 & "'!C:C") <> "71 Gordion",
+        ISNUMBER(INDIRECT("'" & Config!B1 & "'!D:D"))
+      ),
+    FLOOR(AVERAGE(values)) & "/" & FLOOR(MEDIAN(values))
+  ),
+  "-"
+)
+```
+
+#### Clear (`B4`)
+
+```text
+=IFERROR(
+  LET(
+    collected,
+      FILTER(
+        INDIRECT("'" & Config!B1 & "'!D:D"),
+        INDIRECT("'" & Config!B1 & "'!C:C") <> "71 Gordion",
+        ISNUMBER(INDIRECT("'" & Config!B1 & "'!D:D"))
+      ),
+    total,
+      FILTER(
+        INDIRECT("'" & Config!B1 & "'!E:E"),
+        INDIRECT("'" & Config!B1 & "'!C:C") <> "71 Gordion",
+        ISNUMBER(INDIRECT("'" & Config!B1 & "'!E:E"))
+      ),
+    TEXT(SUM(collected) / SUM(total), "0.0 %")
+  ),
+  "-"
+)
+```
+
+### Create the display spreadsheet
+
+Create a separate spreadsheet with a tab named `Value`. Enter the keys and sample
+values in `A1:B4` to test the OBS display before playing:
+
+| Column A | Column B |
+| --- | --- |
+| Ship Total | 1234 |
+| Q1 Avg/Med | 100/100 |
+| Q2+ Avg/Med | 200/200 |
+| Clear | 58.3 % |
+
+Set sharing on the display spreadsheet to **Anyone with the link > Viewer** so
+OBS can read it. Keep the entire run spreadsheet private, including its raw
+JSON and player data. Save the display spreadsheet ID for step 4.
 
 ## 2. Deploy and configure Google Apps Script
 
-In the run spreadsheet, open **Extensions > Apps Script** and copy in
-[`code.gs`](../../code.gs). Set `LCSTATS_TOKEN` in **Project Settings >
-Script properties**, then [deploy it as a web app](deploy-google-apps-script-web-app.md#configure-and-deploy).
-Keep the deployment URL and token for step 3.
+1. In the **run spreadsheet**, open **Extensions > Apps Script**. Copy the
+   contents of [`code.gs`](../../code.gs) into the Apps Script project and save.
+2. In **Project Settings > Script properties**, add a long, random value for
+   `LCSTATS_TOKEN`.
+3. Choose **Deploy > New deployment > Web app**. Run it as an account that can
+   edit the run spreadsheet. Relay sends the token rather than signing in to
+   Google, so the deployment must accept requests without a Google sign-in.
+4. Copy the deployed URL ending in `/exec`. Keep it and the token for step 3.
+   Keep the token private, and rotate it if its value or a URL containing it leaks.
+
+> [!NOTE]
+> The receiver uses `getActiveSpreadsheet()` to find the destination.
+> [Google does not guarantee this behavior for web apps](https://developers.google.com/apps-script/guides/bound#special_methods),
+> so it may stop working.
 
 ## 3. Launch and configure LCStats Relay
 
@@ -38,10 +143,24 @@ fields. Save the settings, but do not start the connection yet.
 
 ## 4. Set up OBS Studio
 
-On the stream PC, [download this repository](https://github.com/aoirint/lcstats_overlay/archive/refs/heads/main.zip)
-and extract it. In the extracted folder, [configure `config.json`](set-up-obs-overlay.md#setup)
-with the **display** spreadsheet ID from step 1. Add `index.html` as a
-[Browser Source](set-up-obs-overlay.md#obs-usage). Before moving on, check that
-the OBS preview shows the sample values.
+1. On the stream PC, [download this repository](https://github.com/aoirint/lcstats_overlay/archive/refs/heads/main.zip)
+   and extract it.
+2. In the extracted folder, copy [`config.example.json`](../../config.example.json)
+   to `config.json`. Replace `YOUR_SPREADSHEET_ID_HERE` with the ID of the
+   **display** spreadsheet. It's the part of its URL between `/d/` and `/edit`.
+3. In OBS Studio, add `index.html` as a **Browser Source** using **Local file**.
+   Start with a width of 720 and a height of 120. Check that the sample values
+   appear in the preview. The overlay shows `Q2+ Avg/Med`, or `Q1 Avg/Med` when
+   `Q2+ Avg/Med` is `-`.
+
+If OBS cannot load `config.json` from a local file, run this command in the
+extracted folder with Python installed:
+
+```sh
+python3 -m http.server --bind 127.0.0.1 8000
+```
+
+Turn off **Local file** in the Browser Source and set its URL to
+`http://127.0.0.1:8000/index.html`. Keep the server running while using OBS.
 
 Continue with [Run a session](run-a-session.md#5-start-lethal-company-with-lcstatstracker).
