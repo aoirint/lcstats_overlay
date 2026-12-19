@@ -4,7 +4,7 @@
   <desc id="desc">On your Game PC, the LCStatsTracker mod sends stats to
     LCStats Relay at the end of each day. Relay saves a file for each day on that PC before
     sending the stats to the Apps Script web app in your Google Account. The
-    web app adds a row to the Google Sheets run log. Statistics calculated from
+    web app adds a row to the Google Sheets run sheet. Statistics calculated from
     those rows go on the Value sheet. OBS on your Stream PC reads that sheet
     and displays the statistics on stream.</desc>
   <defs>
@@ -69,7 +69,7 @@
       <path d="M549 414H707M549 437H707M549 459H707M549 481H707M636 414V503"/>
     </g>
     <g fill="#244235" font-size="13" font-weight="700">
-      <text x="381" y="406">Run log</text>
+      <text x="381" y="406">Run sheet</text>
       <text x="559" y="406">Value sheet</text>
     </g>
     <g fill="#244235" font-family="monospace" font-size="11">
