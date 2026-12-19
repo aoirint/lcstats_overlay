@@ -1,52 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 274" width="720" height="274"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430"
      role="img" aria-labelledby="title desc">
   <title id="title">LCStats Overlay data flow</title>
-  <desc id="desc">LCStatsTracker sends game stats to LCStats Relay, which posts
-    them to the Google Apps Script web app. Apps Script appends rows to the run
-    log in Google Sheets. Copy aggregate values to the Value sheet, which the
-    OBS browser source reads.</desc>
+  <desc id="desc">LCStatsTracker runs as a mod inside Lethal Company. The mod
+    sends game stats to LCStats Relay, which posts them to the Google Apps Script
+    web app. Apps Script appends runs to Google Sheets. The user copies aggregate
+    values to the Value sheet. The OBS browser source reads those values.
+    The previews are illustrations with sample data.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-      <path d="M0 0 8 4 0 8Z" fill="#47718f"/>
+      <path d="M0 0 8 4 0 8Z" fill="#416684"/>
+    </marker>
+    <marker id="manual-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#855017"/>
     </marker>
   </defs>
-  <rect width="720" height="274" rx="18" fill="#f4f7fb"/>
-  <g fill="#38546b" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
-    <text x="24" y="36">Collect and send stats</text>
-    <text x="24" y="178">Prepare and display totals</text>
+  <rect width="840" height="430" rx="18" fill="#f2f6fb"/>
+  <g fill="#3d566d" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
+    <text x="20" y="31">COLLECT AND SEND STATS</text>
+    <text x="20" y="234">PREPARE AND DISPLAY TOTALS</text>
   </g>
-  <g fill="#ffffff" stroke="#bacbdb" stroke-width="1.5">
-    <rect x="24" y="50" width="170" height="62" rx="10"/>
-    <rect x="275" y="50" width="170" height="62" rx="10"/>
-    <rect x="526" y="50" width="170" height="62" rx="10"/>
-    <rect x="24" y="192" width="170" height="62" rx="10"/>
-    <rect x="275" y="192" width="170" height="62" rx="10"/>
-    <rect x="526" y="192" width="170" height="62" rx="10"/>
+
+  <g fill="#fff" stroke="#afc5d8" stroke-width="1.5">
+    <rect x="20" y="44" width="208" height="140" rx="12"/>
+    <rect x="316" y="44" width="208" height="140" rx="12"/>
+    <rect x="612" y="44" width="208" height="140" rx="12"/>
+    <rect x="20" y="248" width="208" height="140" rx="12"/>
+    <rect x="316" y="248" width="208" height="140" rx="12"/>
+    <rect x="612" y="248" width="208" height="140" rx="12"/>
   </g>
-  <g fill="none" stroke="#47718f" stroke-width="2" marker-end="url(#arrow)">
-    <path d="M195 81H271"/>
-    <path d="M446 81H522"/>
-    <path d="M611 113V188"/>
-    <path d="M525 223H449" stroke-dasharray="4 3"/>
-    <path d="M274 223H198"/>
+  <g fill="#142a3e" font-family="system-ui, sans-serif" font-size="16" font-weight="700">
+    <text x="33" y="67">Lethal Company</text>
+    <text x="329" y="67">LCStats Relay</text>
+    <text x="625" y="67">Google Apps Script</text>
+    <text x="33" y="271">OBS browser source</text>
+    <text x="329" y="271">Google Sheets · Value</text>
+    <text x="625" y="271">Google Sheets · Run log</text>
   </g>
-  <g fill="#102c43" font-family="system-ui, sans-serif" font-size="16"
-     font-weight="600" text-anchor="middle">
-    <text x="109" y="87">LCStatsTracker</text>
-    <text x="360" y="87">LCStats Relay</text>
-    <text x="611" y="77">Google Apps Script</text>
-    <text x="109" y="229">OBS browser source</text>
-    <text x="360" y="219">Value sheet</text>
-    <text x="611" y="219">Run log</text>
+
+  <!-- Game preview and its nested mod. -->
+  <rect x="32" y="77" width="184" height="94" rx="6" fill="#222a26"/>
+  <path d="M36 82H212L186 115H62Z" fill="#303c34"/>
+  <path d="M36 82L69 101H179L212 82M36 115L69 101M179 101L212 115"
+        fill="none" stroke="#667568"/>
+  <circle cx="124" cy="96" r="5" fill="none" stroke="#a8bc9f"/>
+  <text x="42" y="112" fill="#f2c38c" font-family="monospace" font-size="11">DAY 2 · QUOTA 1</text>
+  <rect x="43" y="127" width="162" height="32" rx="5" fill="#dfedd8"/>
+  <text x="54" y="147" fill="#254429" font-family="system-ui, sans-serif"
+        font-size="13" font-weight="700">LCStatsTracker</text>
+  <text x="196" y="147" text-anchor="end" fill="#345b3d" font-family="monospace"
+        font-size="10">MOD</text>
+
+  <!-- Relay and Apps Script previews. -->
+  <rect x="328" y="77" width="184" height="94" rx="6" fill="#14293d"/>
+  <rect x="624" y="77" width="184" height="94" rx="6" fill="#eef3fc"/>
+  <g font-family="monospace" font-size="11">
+    <text x="340" y="100" fill="#a9cff5">Relay activity</text>
+    <text x="340" y="123" fill="#edf4fa">✓ Game stats received</text>
+    <text x="340" y="145" fill="#edf4fa">→ Forward to Apps Script</text>
+    <text x="636" y="100" fill="#325b8a">Web app · code.gs</text>
+    <text x="636" y="123" fill="#172b41">POST /exec</text>
+    <text x="636" y="145" fill="#172b41">doPost(e) → append row</text>
   </g>
-  <g fill="#38546b" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
-    <text x="611" y="96">Web app</text>
-    <text x="360" y="238">Google Sheets</text>
-    <text x="611" y="238">Google Sheets</text>
-    <text x="233" y="71">Game stats</text>
-    <text x="484" y="71">HTTP POST</text>
-    <text x="596" y="157" text-anchor="end">Append rows</text>
-    <text x="487" y="213">Copy totals</text>
-    <text x="236" y="213">Read values</text>
+
+  <!-- Illustration of the overlay drawn on a scene. -->
+  <rect x="32" y="281" width="184" height="94" rx="6" fill="#172d43"/>
+  <path d="M32 347L64 325 98 345 146 316 184 333 216 307V369H32Z" fill="#294962"/>
+  <rect x="40" y="307" width="168" height="47" rx="5" fill="#152638" fill-opacity=".84"/>
+  <g fill="#fff2f6" stroke="#933354" stroke-width="1.1" paint-order="stroke fill"
+     font-family="monospace" font-weight="700" text-anchor="middle">
+    <text x="68" y="325" font-size="9">SHIP TOTAL</text>
+    <text x="124" y="325" font-size="9">AVG/MED</text>
+    <text x="181" y="325" font-size="9">CLEAR</text>
+    <text x="68" y="343" font-size="13">1234</text>
+    <text x="124" y="343" font-size="13">200/200</text>
+    <text x="181" y="343" font-size="13">58.3 %</text>
+  </g>
+
+  <!-- Sheet previews show a run row versus the key/value layout read by OBS. -->
+  <g fill="#f1f8f3" stroke="#c2d9ca">
+    <rect x="328" y="281" width="184" height="94" rx="6"/>
+    <rect x="624" y="281" width="184" height="94" rx="6"/>
+    <path d="M328 307H512M328 324H512M328 341H512M328 358H512M443 281V375"/>
+    <path d="M624 307H808M624 329H808M624 351H808M669 281V375M707 281V375"/>
+  </g>
+  <g fill="#234235" font-family="monospace" font-size="11">
+    <text x="337" y="298">Key</text><text x="453" y="298">Value</text>
+    <text x="337" y="320">Ship Total</text><text x="453" y="320">1234</text>
+    <text x="337" y="337">Q1 Avg/Med</text><text x="453" y="337">100/100</text>
+    <text x="337" y="354">Q2+ Avg/Med</text><text x="453" y="354">200/200</text>
+    <text x="337" y="371">Clear</text><text x="453" y="371">58.3 %</text>
+    <text x="631" y="298">Quota</text><text x="678" y="298">Day</text><text x="715" y="298">Collected</text>
+    <text x="631" y="323">1</text><text x="678" y="323">2</text><text x="715" y="323">100</text>
+    <text x="631" y="345">…</text>
+  </g>
+
+  <g fill="none" stroke="#416684" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M205 143H312"/>
+    <path d="M525 143H608"/>
+    <path d="M716 185V244"/>
+    <path d="M315 330H232"/>
+  </g>
+  <path d="M611 330H528" fill="none" stroke="#855017" stroke-width="2"
+        stroke-dasharray="4 3" marker-end="url(#manual-arrow)"/>
+  <g fill="#35546f" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <text x="270" y="132">Game stats</text>
+    <text x="568" y="132">HTTP POST</text>
+    <text x="705" y="220" text-anchor="end">Append rows</text>
+    <text x="272" y="319">Read values</text>
+    <text x="568" y="319" fill="#855017">Copy totals</text>
+    <text x="420" y="414">Illustrative previews · sample data</text>
   </g>
 </svg>
