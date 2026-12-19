@@ -109,9 +109,8 @@ run spreadsheet.
 When Google Sheets prompts you, select **Allow access**. The four labels and
 their calculated values appear in columns A and B.
 
-Share only the display spreadsheet as **Anyone with the link > Viewer**. Keep
-the run spreadsheet private. Restrict editing of the display spreadsheet to
-people already allowed to access the private run data: [editors can import other ranges from the linked spreadsheet](https://support.google.com/docs/answer/3093340).
+Set the display spreadsheet to **Anyone with the link > Viewer**. Keep the
+run spreadsheet set to **Restricted**. Share only the display spreadsheet's URL.
 
 Save the display spreadsheet ID for step 4.
 
