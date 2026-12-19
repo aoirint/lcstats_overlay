@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="546"
-     viewBox="0 0 1036 546" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="562"
+     viewBox="0 0 1036 562" role="img" aria-labelledby="title desc">
   <title id="title">LCStats Overlay setup at a glance</title>
   <desc id="desc">On your Game PC, the LCStatsTracker mod sends stats to
     LCStats Relay at the end of each day. Relay saves a file for each day on that PC before
@@ -12,13 +12,13 @@
       <path d="M0 0 8 4 0 8Z" fill="#466783"/>
     </marker>
   </defs>
-  <rect width="1036" height="546" rx="18" fill="#f3f6fa"/>
+  <rect width="1036" height="562" rx="18" fill="#f3f6fa"/>
 
   <!-- Environment boundaries; arrows between them show where stats travel. -->
   <g stroke="#adbdcd" stroke-width="1.5">
     <rect x="13" y="15" width="256" height="477" rx="16" fill="#e9f0f8"/>
     <rect x="342" y="171" width="394" height="361" rx="16" fill="#e9f3ed"/>
-    <rect x="780" y="301" width="243" height="231" rx="16" fill="#eef0f8"/>
+    <rect x="780" y="301" width="243" height="247" rx="16" fill="#eef0f8"/>
   </g>
 
   <g font-family="system-ui, sans-serif" fill="#20384e">
@@ -63,10 +63,12 @@
       <text x="211.5" y="444">JSON</text>
     </g>
 
+    <text x="355" y="145" font-size="14" fill="#395873">Deploy <tspan font-family="monospace">code.gs</tspan> as a web app</text>
+    <path d="M580 140H680V216" fill="none" stroke="#8399ac" stroke-width="1.2"/>
+
     <!-- Apps Script and the two Sheets tables. -->
     <rect x="355" y="216" width="368" height="78" rx="12" fill="#fff" stroke="#bccbd9" stroke-width="1.5"/>
-    <text x="371" y="245" font-size="18" font-weight="700">Google Apps Script</text>
-    <text x="371" y="272" font-size="14">Deploy <tspan font-family="monospace">code.gs</tspan> as a web app</text>
+    <text x="371" y="261" font-size="18" font-weight="700">Google Apps Script</text>
     <rect x="355" y="346" width="368" height="173" rx="12" fill="#fff" stroke="#a9c5b9" stroke-width="1.5"/>
     <text x="371" y="375" font-size="18" font-weight="700">Google Sheets</text>
 
@@ -91,18 +93,21 @@
     </g>
 
     <!-- The OBS preview uses the same values as the Value sheet. -->
-    <rect x="793" y="346" width="217" height="173" rx="12" fill="#fff" stroke="#bccbd9" stroke-width="1.5"/>
+    <rect x="793" y="346" width="217" height="189" rx="12" fill="#fff" stroke="#bccbd9" stroke-width="1.5"/>
     <text x="809" y="375" font-size="18" font-weight="700">OBS browser source</text>
-    <rect x="809" y="388" width="185" height="115" rx="7" fill="#ecf5fa"/>
-    <path d="M809 469L847 440 883 473 922 448 957 468 994 444V496Q994 503 987 503H816Q809 503 809 496Z"
-          fill="#dce9e0"/>
-    <rect x="815" y="402" width="173" height="48" rx="6" fill="#fff" stroke="#d2dde6"/>
-    <path d="M872 409V443M931 409V443" stroke="#e3e9ef"/>
-    <g fill="#514451" font-size="9" font-weight="700" text-anchor="middle">
-      <text x="844" y="418">SHIP TOTAL</text><text x="902" y="418">AVG / MED</text><text x="959" y="418">CLEAR</text>
-    </g>
-    <g fill="#632f4a" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">
-      <text x="844" y="437">1234</text><text x="902" y="437">200/200</text><text x="959" y="437">58.3 %</text>
+    <text x="809" y="395" font-family="monospace" font-size="13">index.html</text>
+    <g transform="translate(0 16)">
+      <rect x="809" y="388" width="185" height="115" rx="7" fill="#ecf5fa"/>
+      <path d="M809 469L847 440 883 473 922 448 957 468 994 444V496Q994 503 987 503H816Q809 503 809 496Z"
+            fill="#dce9e0"/>
+      <rect x="815" y="402" width="173" height="48" rx="6" fill="#fff" stroke="#d2dde6"/>
+      <path d="M872 409V443M931 409V443" stroke="#e3e9ef"/>
+      <g fill="#514451" font-size="9" font-weight="700" text-anchor="middle">
+        <text x="844" y="418">SHIP TOTAL</text><text x="902" y="418">AVG / MED</text><text x="959" y="418">CLEAR</text>
+      </g>
+      <g fill="#632f4a" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">
+        <text x="844" y="437">1234</text><text x="902" y="437">200/200</text><text x="959" y="437">58.3 %</text>
+      </g>
     </g>
 
     <!-- Action labels sit beside the corresponding arrows. -->
