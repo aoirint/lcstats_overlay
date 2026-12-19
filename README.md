@@ -1,8 +1,8 @@
 # LCStats Overlay
 
-Display Lethal Company run statistics in OBS. The Apps Script receiver writes
-stats from [LCStats Relay](https://github.com/aoirint/lcstats_relay) to Google
-Sheets, and the browser source displays the values in the `Value` sheet.
+Show your Lethal Company stats on stream. [LCStats Relay](https://github.com/aoirint/lcstats_relay)
+records each day's stats in Google Sheets, and the overlay displays your
+summary in OBS.
 
 ## For overlay users
 
@@ -11,8 +11,8 @@ Follow [Initial setup](docs/guides/initial-setup.md) once, then
 
 ## Apps Script Ingestion Security
 
-The receiver will not accept writes until you configure its script token.
-Keep the token and raw run data private. See
+Relay needs a secret token to record stats in your spreadsheet. Keep the token
+and the run spreadsheet private. See
 [Deploy and configure Google Apps Script](docs/guides/initial-setup.md#2-deploy-and-configure-google-apps-script).
 
 ## Documentation
