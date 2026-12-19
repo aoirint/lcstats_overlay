@@ -194,8 +194,8 @@ Lethal Company. Check these results in order. If one is missing, start there.
 
 ### Local archive
 
-In the save folder you chose in Relay, open `archive` and then the folder
-for today's date. A new `.json` file should appear there.
+In the save folder you chose in Relay, open `archive`. Look for a new
+`.json` file in the most recent dated folder.
 
 If it doesn't, check that the LCStatsTracker mod was enabled and that you
 started the connection in Relay before finishing the day. If Relay received
