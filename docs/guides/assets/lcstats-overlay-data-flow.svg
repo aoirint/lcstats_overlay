@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 408" width="840" height="408"
      role="img" aria-labelledby="title desc">
   <title id="title">LCStats Overlay data flow</title>
   <desc id="desc">LCStatsTracker runs as a mod inside Lethal Company. The mod
-    sends game stats to LCStats Relay, which posts them to the Google Apps Script
-    web app. Apps Script appends runs to Google Sheets. The user copies aggregate
-    values to the Value sheet. The OBS browser source reads those values.
-    The previews are illustrations with sample data.</desc>
+    sends game stats to LCStats Relay, which sends them to Google Apps Script.
+    Apps Script saves each run to Google Sheets. The user copies aggregate
+    values to the Value sheet. The OBS browser source reads those values.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0 0 8 4 0 8Z" fill="#416684"/>
@@ -14,7 +13,7 @@
       <path d="M0 0 8 4 0 8Z" fill="#855017"/>
     </marker>
   </defs>
-  <rect width="840" height="430" rx="18" fill="#f2f6fb"/>
+  <rect width="840" height="408" rx="18" fill="#f2f6fb"/>
   <g fill="#3d566d" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
     <text x="20" y="31">COLLECT AND SEND STATS</text>
     <text x="20" y="234">PREPARE AND DISPLAY TOTALS</text>
@@ -37,29 +36,27 @@
     <text x="625" y="271">Google Sheets · Run log</text>
   </g>
 
-  <!-- Game preview and its nested mod. -->
-  <rect x="32" y="77" width="184" height="94" rx="6" fill="#222a26"/>
-  <path d="M36 82H212L186 115H62Z" fill="#303c34"/>
-  <path d="M36 82L69 101H179L212 82M36 115L69 101M179 101L212 115"
-        fill="none" stroke="#667568"/>
-  <circle cx="124" cy="96" r="5" fill="none" stroke="#a8bc9f"/>
-  <text x="42" y="112" fill="#f2c38c" font-family="monospace" font-size="11">DAY 2 · QUOTA 1</text>
-  <rect x="43" y="127" width="162" height="32" rx="5" fill="#dfedd8"/>
+  <rect x="32" y="77" width="184" height="94" rx="6" fill="#eff6f0"/>
+  <g fill="#2b5141" font-family="system-ui, sans-serif">
+    <text x="44" y="98" font-size="12" font-weight="700">Run recorded</text>
+    <text x="44" y="115" font-size="11">Day 2 · Quota 1</text>
+  </g>
+  <rect x="43" y="127" width="162" height="32" rx="5" fill="#daeddf" stroke="#b5d6bf"/>
   <text x="54" y="147" fill="#254429" font-family="system-ui, sans-serif"
         font-size="13" font-weight="700">LCStatsTracker</text>
-  <text x="196" y="147" text-anchor="end" fill="#345b3d" font-family="monospace"
+  <text x="196" y="147" text-anchor="end" fill="#345b3d" font-family="system-ui, sans-serif"
         font-size="10">MOD</text>
 
-  <!-- Relay and Apps Script previews. -->
-  <rect x="328" y="77" width="184" height="94" rx="6" fill="#14293d"/>
+  <!-- What Relay and Apps Script do with a run. -->
+  <rect x="328" y="77" width="184" height="94" rx="6" fill="#edf4fc"/>
   <rect x="624" y="77" width="184" height="94" rx="6" fill="#eef3fc"/>
-  <g font-family="monospace" font-size="11">
-    <text x="340" y="100" fill="#a9cff5">Relay activity</text>
-    <text x="340" y="123" fill="#edf4fa">✓ Game stats received</text>
-    <text x="340" y="145" fill="#edf4fa">→ Forward to Apps Script</text>
-    <text x="636" y="100" fill="#325b8a">Web app · code.gs</text>
-    <text x="636" y="123" fill="#172b41">POST /exec</text>
-    <text x="636" y="145" fill="#172b41">doPost(e) → append row</text>
+  <g font-family="system-ui, sans-serif" font-size="12">
+    <text x="340" y="100" fill="#325b8a" font-weight="700">Relay activity</text>
+    <text x="340" y="123" fill="#172b41">Run stats received</text>
+    <text x="340" y="145" fill="#172b41">Sent to Apps Script</text>
+    <text x="636" y="100" fill="#325b8a" font-weight="700">Save run stats</text>
+    <text x="636" y="123" fill="#172b41">Add a row to the</text>
+    <text x="636" y="145" fill="#172b41">Google Sheets run log</text>
   </g>
 
   <!-- Illustration of the overlay drawn on a scene. -->
@@ -104,10 +101,9 @@
         stroke-dasharray="4 3" marker-end="url(#manual-arrow)"/>
   <g fill="#35546f" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
     <text x="270" y="132">Game stats</text>
-    <text x="568" y="132">HTTP POST</text>
-    <text x="705" y="220" text-anchor="end">Append rows</text>
-    <text x="272" y="319">Read values</text>
+    <text x="568" y="132">Run stats</text>
+    <text x="705" y="220" text-anchor="end">Save run</text>
+    <text x="272" y="319">Show totals</text>
     <text x="568" y="319" fill="#855017">Copy totals</text>
-    <text x="420" y="414">Illustrative previews · sample data</text>
   </g>
 </svg>
