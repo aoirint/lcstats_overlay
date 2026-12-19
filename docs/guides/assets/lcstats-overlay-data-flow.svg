@@ -1,37 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 408" width="840" height="408"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 570" width="840" height="570"
      role="img" aria-labelledby="title desc">
   <title id="title">LCStats Overlay data flow</title>
-  <desc id="desc">LCStatsTracker runs as a mod inside Lethal Company. The mod
-    sends game stats to LCStats Relay at the end of each day. Relay sends them
-    to Google Apps Script.
-    Apps Script saves each run to Google Sheets. The Value sheet shows statistics calculated
-    from the run log. The OBS browser source reads those values.</desc>
+  <desc id="desc">At the end of each day, the LCStatsTracker mod sends game
+    stats to LCStats Relay. Relay saves a local copy before forwarding the stats
+    to Google Apps Script. The script writes a row to the run log in Google Sheets.
+    The Value sheet shows statistics calculated from the run log. The OBS browser
+    source displays the values from that sheet.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0 0 8 4 0 8Z" fill="#416684"/>
     </marker>
   </defs>
-  <rect width="840" height="408" rx="18" fill="#f2f6fb"/>
+  <rect width="840" height="570" rx="18" fill="#f2f6fb"/>
   <g fill="#3d566d" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
     <text x="20" y="31">COLLECT AND SEND STATS</text>
-    <text x="20" y="234">CALCULATE AND DISPLAY STATS</text>
+    <text x="20" y="398">CALCULATE AND DISPLAY STATS</text>
   </g>
 
   <g fill="#fff" stroke="#afc5d8" stroke-width="1.5">
     <rect x="20" y="44" width="208" height="140" rx="12"/>
     <rect x="316" y="44" width="208" height="140" rx="12"/>
     <rect x="612" y="44" width="208" height="140" rx="12"/>
-    <rect x="20" y="248" width="208" height="140" rx="12"/>
-    <rect x="316" y="248" width="208" height="140" rx="12"/>
-    <rect x="612" y="248" width="208" height="140" rx="12"/>
+    <rect x="20" y="408" width="208" height="140" rx="12"/>
+    <rect x="316" y="408" width="208" height="140" rx="12"/>
+    <rect x="316" y="228" width="208" height="140" rx="12"/>
+    <rect x="612" y="228" width="208" height="140" rx="12"/>
   </g>
   <g fill="#142a3e" font-family="system-ui, sans-serif" font-size="16" font-weight="700">
     <text x="33" y="67">Lethal Company</text>
     <text x="329" y="67">LCStats Relay</text>
     <text x="625" y="67">Google Apps Script</text>
-    <text x="33" y="271">OBS browser source</text>
-    <text x="329" y="271">Google Sheets · Value</text>
-    <text x="625" y="271">Google Sheets · Run log</text>
+    <text x="33" y="431">OBS browser source</text>
+    <text x="329" y="431">Google Sheets · Value</text>
+    <text x="329" y="251">Local archive</text>
+    <text x="625" y="251">Google Sheets · Run log</text>
   </g>
 
   <rect x="32" y="77" width="184" height="94" rx="6" fill="#eff6f0"/>
@@ -51,63 +53,81 @@
   <g font-family="system-ui, sans-serif" font-size="12">
     <text x="340" y="100" fill="#325b8a" font-weight="700">Relay activity</text>
     <text x="340" y="123" fill="#172b41">Run stats received</text>
-    <text x="340" y="145" fill="#172b41">Sent to Apps Script</text>
+    <text x="340" y="145" fill="#172b41">Saved and forwarded</text>
     <text x="636" y="100" fill="#325b8a" font-weight="700">Save run stats</text>
     <text x="636" y="123" fill="#172b41">Add a row to the</text>
     <text x="636" y="145" fill="#172b41">Google Sheets run log</text>
   </g>
 
-  <!-- The same values shown as an overlay on a scene. -->
-  <rect x="32" y="281" width="184" height="94" rx="6" fill="#f6fbff" stroke="#bdcddc"/>
-  <path d="M33 348L68 321 112 353 150 329 184 350 215 326V368Q215 374 209 374H39Q33 374 33 368Z"
-        fill="#d9e7e1"/>
-  <path d="M33 366L73 352 120 371 167 355 215 365V368Q215 374 209 374H39Q33 374 33 368Z"
-        fill="#bfcfc6"/>
-  <rect x="39" y="291" width="170" height="48" rx="6" fill="#fff" stroke="#d2dde6"/>
-  <path d="M94 298V331M151 298V331" stroke="#e3e9ef"/>
-  <g fill="#4a3e55" font-family="system-ui, sans-serif" font-size="8.5"
-     font-weight="700" text-anchor="middle">
-    <text x="67" y="306">SHIP TOTAL</text>
-    <text x="122" y="306">AVG / MED</text>
-    <text x="180" y="306">CLEAR</text>
-  </g>
-  <g fill="#632f4a" font-family="monospace" font-size="13"
-     font-weight="700" text-anchor="middle">
-    <text x="67" y="326">1234</text>
-    <text x="122" y="326">200/200</text>
-    <text x="180" y="326">58.3 %</text>
+  <g transform="translate(0 160)">
+    <!-- The same values shown as an overlay on a scene. -->
+    <rect x="32" y="281" width="184" height="94" rx="6" fill="#f6fbff" stroke="#bdcddc"/>
+    <path d="M33 348L68 321 112 353 150 329 184 350 215 326V368Q215 374 209 374H39Q33 374 33 368Z"
+          fill="#d9e7e1"/>
+    <path d="M33 366L73 352 120 371 167 355 215 365V368Q215 374 209 374H39Q33 374 33 368Z"
+          fill="#bfcfc6"/>
+    <rect x="39" y="291" width="170" height="48" rx="6" fill="#fff" stroke="#d2dde6"/>
+    <path d="M94 298V331M151 298V331" stroke="#e3e9ef"/>
+    <g fill="#4a3e55" font-family="system-ui, sans-serif" font-size="8.5"
+       font-weight="700" text-anchor="middle">
+      <text x="67" y="306">SHIP TOTAL</text>
+      <text x="122" y="306">AVG / MED</text>
+      <text x="180" y="306">CLEAR</text>
+    </g>
+    <g fill="#632f4a" font-family="monospace" font-size="13"
+       font-weight="700" text-anchor="middle">
+      <text x="67" y="326">1234</text>
+      <text x="122" y="326">200/200</text>
+      <text x="180" y="326">58.3 %</text>
+    </g>
   </g>
 
-  <!-- Sheet previews show a run row versus the key/value layout read by OBS. -->
-  <g fill="#f1f8f3" stroke="#c2d9ca">
-    <rect x="328" y="281" width="184" height="94" rx="6"/>
-    <rect x="624" y="281" width="184" height="94" rx="6"/>
-    <path d="M328 307H512M328 324H512M328 341H512M328 358H512M443 281V375"/>
-    <path d="M624 307H808M624 329H808M624 351H808M669 281V375M707 281V375"/>
+  <rect x="328" y="261" width="184" height="94" rx="6" fill="#edf4fc"/>
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#172b41">
+    <text x="340" y="286" fill="#325b8a" font-weight="700">Saved on this computer</text>
+    <text x="340" y="310">Day 1</text>
+    <text x="340" y="334">Day 2</text>
   </g>
-  <g fill="#234235" font-family="monospace" font-size="11">
-    <text x="337" y="298">Key</text><text x="453" y="298">Value</text>
-    <text x="337" y="320">Ship Total</text><text x="453" y="320">1234</text>
-    <text x="337" y="337">Q1 Avg/Med</text><text x="453" y="337">100/100</text>
-    <text x="337" y="354">Q2+ Avg/Med</text><text x="453" y="354">200/200</text>
-    <text x="337" y="371">Clear</text><text x="453" y="371">58.3 %</text>
-    <text x="631" y="298">Quota</text><text x="678" y="298">Day</text><text x="715" y="298">Collected</text>
-    <text x="631" y="323">1</text><text x="678" y="323">2</text><text x="715" y="323">100</text>
-    <text x="631" y="345">…</text>
+
+  <g transform="translate(0 -20)">
+    <g fill="#f1f8f3" stroke="#c2d9ca">
+      <rect x="624" y="281" width="184" height="94" rx="6"/>
+      <path d="M624 307H808M624 329H808M624 351H808M669 281V375M707 281V375"/>
+    </g>
+    <g fill="#234235" font-family="monospace" font-size="11">
+      <text x="631" y="298">Quota</text><text x="678" y="298">Day</text><text x="715" y="298">Collected</text>
+      <text x="631" y="323">1</text><text x="678" y="323">2</text><text x="715" y="323">100</text>
+      <text x="631" y="345">…</text>
+    </g>
+  </g>
+
+  <g transform="translate(0 160)">
+    <g fill="#f1f8f3" stroke="#c2d9ca">
+      <rect x="328" y="281" width="184" height="94" rx="6"/>
+      <path d="M328 307H512M328 324H512M328 341H512M328 358H512M443 281V375"/>
+    </g>
+    <g fill="#234235" font-family="monospace" font-size="11">
+      <text x="337" y="298">Key</text><text x="453" y="298">Value</text>
+      <text x="337" y="320">Ship Total</text><text x="453" y="320">1234</text>
+      <text x="337" y="337">Q1 Avg/Med</text><text x="453" y="337">100/100</text>
+      <text x="337" y="354">Q2+ Avg/Med</text><text x="453" y="354">200/200</text>
+      <text x="337" y="371">Clear</text><text x="453" y="371">58.3 %</text>
+    </g>
   </g>
 
   <g fill="none" stroke="#416684" stroke-width="2" marker-end="url(#arrow)">
     <path d="M205 143H312"/>
     <path d="M525 143H608"/>
-    <path d="M716 185V244"/>
-    <path d="M611 330H528"/>
-    <path d="M315 330H232"/>
+    <path d="M420 185V224"/>
+    <path d="M716 185V224"/>
+    <path d="M716 369V490H528"/>
+    <path d="M315 490H232"/>
   </g>
   <g fill="#35546f" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
     <text x="270" y="132">Game stats</text>
     <text x="568" y="132">Run stats</text>
-    <text x="705" y="220" text-anchor="end">Save run</text>
-    <text x="272" y="319">Display stats</text>
-    <text x="568" y="319">Calculate stats</text>
+    <text x="705" y="210" text-anchor="end">Save run</text>
+    <text x="272" y="479">Display stats</text>
+    <text x="611" y="479">Calculate stats</text>
   </g>
 </svg>
