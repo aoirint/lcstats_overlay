@@ -1,11 +1,10 @@
 # Initial setup
 
-Complete steps 1–4 once. Then follow [Run a session](run-a-session.md) for
-steps 5–8. The diagram uses the same step numbers.
+Set up the overlay and verify it with one day of gameplay.
 
-![The eight setup steps span the game PC, Google Account, and stream PC. Step 8 checks the archive, run sheet, and OBS.](assets/lcstats-overlay-data-flow.svg)
+![Stats flow from the game PC through Relay and Google Sheets to OBS, with a local copy saved by Relay.](assets/lcstats-overlay-data-flow.svg)
 
-## 1. Create the Google Sheets
+## 1. Create the spreadsheets
 
 ### Create the run spreadsheet
 
@@ -130,9 +129,12 @@ JSON and player data. Save the display spreadsheet ID for step 4.
 > [Google does not guarantee this behavior for web apps](https://developers.google.com/apps-script/guides/bound#special_methods),
 > so it may stop working.
 
-## 3. Launch and configure LCStats Relay
+## 3. Install LCStatsTracker and configure LCStats Relay
 
-On the game PC, [download LCStats Relay](https://github.com/aoirint/lcstats_relay/releases/latest),
+On the game PC, install the
+[LCStatsTracker mod](https://thunderstore.io/c/lethal-company/p/MikuOreo/LCStatsTracker/).
+
+[Download LCStats Relay](https://github.com/aoirint/lcstats_relay/releases/latest),
 extract the archive, and open `lcstats-relay.exe` on Windows. For other
 platforms, see [Install and run](https://github.com/aoirint/lcstats_relay#install-and-run).
 
@@ -163,4 +165,13 @@ python3 -m http.server --bind 127.0.0.1 8000
 Turn off **Local file** in the Browser Source and set its URL to
 `http://127.0.0.1:8000/index.html`. Keep the server running while using OBS.
 
-Continue with [Run a session](run-a-session.md#5-start-lethal-company-with-lcstatstracker).
+## 5. Verify your first session
+
+Follow [Run a session](run-a-session.md) for one day, including copying the
+summary values to the display spreadsheet. Then check:
+
+- A new file for that day appears in the dated folder under Relay's local
+  `archive` directory.
+- The private run sheet has a new row for that day, and the `Summary` tab
+  includes the new run.
+- The OBS preview shows the values you entered in the `Value` tab.

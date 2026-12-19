@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1036" height="615"
      viewBox="0 0 1036 615" role="img" aria-labelledby="title desc">
-  <title id="title">LCStats Overlay setup at a glance</title>
+  <title id="title">How stats reach your LCStats Overlay</title>
   <desc id="desc">On your Game PC, the LCStatsTracker mod sends stats to
-    LCStats Relay at the end of each day. Relay saves a file for each day on that PC before
+    LCStats Relay at the end of each day. Relay saves a local JSON file for each day before
     sending the stats to the Apps Script web app in your Google Account. The
-    web app adds a row to the Google Sheets run sheet. Statistics calculated from
-    those rows go on the Value sheet. OBS on your Stream PC reads that sheet
+    web app adds a row to the Google Sheets run sheet. Copy the calculated values from
+    the private spreadsheet to the separate Value sheet. OBS on your Stream PC reads that sheet
     and displays the statistics on stream.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
@@ -31,7 +31,7 @@
     <!-- Game and Relay, with the local archive as a separate branch. -->
     <g fill="#fff" stroke="#bccbd9" stroke-width="1.5">
       <rect x="26" y="56" width="230" height="113" rx="12"/>
-      <rect x="26" y="216" width="230" height="110" rx="12"/>
+      <rect x="26" y="216" width="230" height="92" rx="12"/>
       <rect x="26" y="346" width="230" height="130" rx="12"/>
     </g>
     <g font-weight="700" font-size="18">
@@ -43,7 +43,7 @@
     <rect x="42" y="267" width="198" height="26" rx="5" fill="#e7eff8"/>
     <path d="M0 0H7L11 4V16H0ZM7 0V4H11" transform="translate(52 272)" fill="none" stroke="#466783" stroke-linejoin="round"/>
     <text x="71" y="285" font-family="monospace" font-size="15" font-weight="600">lcstats-relay.exe</text>
-    <text x="65" y="108" font-size="14">Day ended · Quota 1, Day 2</text>
+    <text x="42" y="108" font-size="14">Day ended · Quota 1, Day 2</text>
     <rect x="42" y="124" width="198" height="32" rx="6" fill="#e7eef7"/>
     <text x="54" y="145" font-size="14" font-weight="700">LCStatsTracker</text>
     <rect x="190" y="130" width="40" height="20" rx="9" fill="#d1e1f1"/>
@@ -67,10 +67,8 @@
       <text x="211.5" y="444">JSON</text>
     </g>
 
-    <rect x="479" y="118" width="214" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
-    <circle cx="504" cy="140" r="10" fill="#dce8f6" stroke="#a9bfd6"/>
-    <text x="504" y="144" text-anchor="middle" font-size="11" font-weight="700">2</text>
-    <text x="598" y="146" font-size="16" font-weight="600" text-anchor="middle">Deploy as a web app</text>
+    <rect x="504" y="118" width="192" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
+    <text x="600" y="146" font-size="16" font-weight="600" text-anchor="middle">Deploy as a web app</text>
     <path d="M600 162V216" fill="none" stroke="#8399ac" stroke-width="1.2"/>
 
     <!-- Apps Script and the two Sheets tables. -->
@@ -103,9 +101,7 @@
     </g>
 
     <path d="M600 519V554" fill="none" stroke="#8399ac" stroke-width="1.2"/>
-    <rect x="374" y="554" width="364" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
-    <circle cx="399" cy="576" r="10" fill="#dce8f6" stroke="#a9bfd6"/>
-    <text x="399" y="580" text-anchor="middle" font-size="11" font-weight="700">1</text>
+    <rect x="393" y="554" width="350" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
     <text x="568" y="582" font-size="16" font-weight="600" text-anchor="middle">Create the Run sheet and the Value sheet</text>
 
     <!-- The OBS preview uses the same values as the Value sheet. -->
@@ -131,40 +127,20 @@
     <!-- Action labels sit beside the corresponding arrows. -->
     <g fill="none" stroke="#466783" stroke-width="2" marker-end="url(#arrow)">
       <path d="M141 157V211"/>
-      <path d="M141 327V342"/>
+      <path d="M141 309V342"/>
       <path d="M257 255H350"/>
       <path d="M539 295V341"/>
-      <path d="M489 449H544"/>
       <path d="M724 449H788"/>
     </g>
+    <path d="M489 449H544" fill="none" stroke="#466783" stroke-width="2"
+          stroke-dasharray="4 3" marker-end="url(#arrow)"/>
     <g fill="#395873" font-size="12" font-weight="600">
       <text x="152" y="195">Send stats</text>
-      <text x="152" y="339">Save stats</text>
+      <text x="152" y="331">Save stats</text>
       <text x="303" y="244" text-anchor="middle">Send stats</text>
       <text x="550" y="339">Save stats</text>
-      <text x="518" y="420" text-anchor="middle">Calculate<tspan x="518" dy="14">values</tspan></text>
+      <text x="518" y="420" text-anchor="middle">Copy<tspan x="518" dy="14">by hand</tspan></text>
       <text x="756" y="420" text-anchor="middle">Display<tspan x="756" dy="14">values</tspan></text>
-    </g>
-
-
-    <!-- Step numbers match Initial setup and Run a session. -->
-    <g fill="#dce8f6" stroke="#a9bfd6" stroke-width="1">
-      <circle cx="229" cy="79" r="10"/>
-      <circle cx="51" cy="309" r="10"/>
-      <circle cx="156" cy="309" r="10"/>
-      <circle cx="991" cy="369" r="10"/>
-      <circle cx="49" cy="104" r="10"/>
-    </g>
-    <g fill="#20384e" font-size="11" font-weight="700" text-anchor="middle">
-      <text x="229" y="83">5</text>
-      <text x="51" y="313">3</text>
-      <text x="156" y="313">6</text>
-      <text x="991" y="373">4</text>
-      <text x="49" y="108">7</text>
-    </g>
-    <g font-size="12" font-weight="600">
-      <text x="67" y="313">Configure</text>
-      <text x="172" y="313">Connect</text>
     </g>
   </g>
 </svg>
