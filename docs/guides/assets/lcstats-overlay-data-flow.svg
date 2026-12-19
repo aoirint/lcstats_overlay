@@ -1,45 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 528" width="480" height="528"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 274" width="720" height="274"
      role="img" aria-labelledby="title desc">
   <title id="title">LCStats Overlay data flow</title>
-  <desc id="desc">LCStatsTracker sends game statistics to LCStats Relay. Relay posts them
-    to the Google Apps Script web app, which appends rows to the Google Sheets run log.
-    Copy aggregate values from the run log to the Value sheet. The OBS browser source
-    reads that sheet.</desc>
+  <desc id="desc">LCStatsTracker sends game stats to LCStats Relay, which posts
+    them to the Google Apps Script web app. Apps Script appends rows to the run
+    log in Google Sheets. Copy aggregate values to the Value sheet, which the
+    OBS browser source reads.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0 0 8 4 0 8Z" fill="#47718f"/>
     </marker>
   </defs>
-  <rect width="480" height="528" rx="20" fill="#f4f7fb"/>
+  <rect width="720" height="274" rx="18" fill="#f4f7fb"/>
+  <g fill="#38546b" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+    <text x="24" y="36">Collect and send stats</text>
+    <text x="24" y="178">Prepare and display totals</text>
+  </g>
   <g fill="#ffffff" stroke="#bacbdb" stroke-width="1.5">
-    <rect x="22" y="22" width="260" height="54" rx="10"/>
-    <rect x="22" y="108" width="260" height="54" rx="10"/>
-    <rect x="22" y="194" width="260" height="54" rx="10"/>
-    <rect x="22" y="280" width="260" height="54" rx="10"/>
-    <rect x="22" y="366" width="260" height="54" rx="10"/>
-    <rect x="22" y="452" width="260" height="54" rx="10"/>
+    <rect x="24" y="50" width="170" height="62" rx="10"/>
+    <rect x="275" y="50" width="170" height="62" rx="10"/>
+    <rect x="526" y="50" width="170" height="62" rx="10"/>
+    <rect x="24" y="192" width="170" height="62" rx="10"/>
+    <rect x="275" y="192" width="170" height="62" rx="10"/>
+    <rect x="526" y="192" width="170" height="62" rx="10"/>
   </g>
-  <g stroke="#47718f" stroke-width="2" marker-end="url(#arrow)">
-    <path d="M152 76V104"/>
-    <path d="M152 162V190"/>
-    <path d="M152 248V276"/>
-    <path d="M152 334V362" stroke-dasharray="4 3"/>
-    <path d="M152 420V448"/>
+  <g fill="none" stroke="#47718f" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M195 81H271"/>
+    <path d="M446 81H522"/>
+    <path d="M611 113V188"/>
+    <path d="M525 223H449" stroke-dasharray="4 3"/>
+    <path d="M274 223H198"/>
   </g>
-  <g fill="#102c43" font-family="system-ui, sans-serif" font-size="17"
+  <g fill="#102c43" font-family="system-ui, sans-serif" font-size="16"
      font-weight="600" text-anchor="middle">
-    <text x="152" y="55">LCStatsTracker</text>
-    <text x="152" y="141">LCStats Relay</text>
-    <text x="152" y="227">Google Apps Script web app</text>
-    <text x="152" y="313">Google Sheets · Run log</text>
-    <text x="152" y="399">Google Sheets · Value sheet</text>
-    <text x="152" y="485">OBS browser source</text>
+    <text x="109" y="87">LCStatsTracker</text>
+    <text x="360" y="87">LCStats Relay</text>
+    <text x="611" y="77">Google Apps Script</text>
+    <text x="109" y="229">OBS browser source</text>
+    <text x="360" y="219">Value sheet</text>
+    <text x="611" y="219">Run log</text>
   </g>
-  <g fill="#38546b" font-family="system-ui, sans-serif" font-size="15">
-    <text x="169" y="97">Sends game stats</text>
-    <text x="169" y="183">HTTP POST</text>
-    <text x="169" y="269">Appends run rows</text>
-    <text x="169" y="355">Copy aggregate values</text>
-    <text x="169" y="441">Reads display values</text>
+  <g fill="#38546b" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+    <text x="611" y="96">Web app</text>
+    <text x="360" y="238">Google Sheets</text>
+    <text x="611" y="238">Google Sheets</text>
+    <text x="233" y="71">Game stats</text>
+    <text x="484" y="71">HTTP POST</text>
+    <text x="596" y="157" text-anchor="end">Append rows</text>
+    <text x="487" y="213">Copy totals</text>
+    <text x="236" y="213">Read values</text>
   </g>
 </svg>
