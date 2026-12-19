@@ -4,18 +4,10 @@ Display Lethal Company run statistics in OBS. The Apps Script receiver writes
 stats from [LCStats Relay](https://github.com/aoirint/lcstats_relay) to Google
 Sheets, and the browser source displays the values in the `Value` sheet.
 
-## Set up the overlay
+## For overlay users
 
-1. [Install LCStats Relay](https://github.com/aoirint/lcstats_relay). Install
-   [LCStatsTracker](https://thunderstore.io/c/lethal-company/p/MikuOreo/LCStatsTracker/)
-   to supply game statistics to Relay.
-2. [Deploy the stats receiver](docs/guides/deploy-stats-receiver.md). Prepare
-   the destination sheet, deploy the Apps Script web app, and configure Relay
-   with the deployment URL and token.
-3. [Set up the OBS overlay](docs/guides/set-up-obs-overlay.md). Put stream-safe
-   totals in a separate spreadsheet and add the browser source.
-4. [Check the display in OBS](docs/guides/set-up-obs-overlay.md#check-the-display).
-   Confirm the preview matches the values in the display spreadsheet.
+Follow [Set up LCStats Overlay](docs/guides/set-up-lcstats-overlay.md) to go from
+installing Relay to seeing your stats in OBS.
 
 ## Apps Script Ingestion Security
 
