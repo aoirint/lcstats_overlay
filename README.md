@@ -13,7 +13,7 @@ installing Relay to seeing your stats in OBS.
 
 The receiver will not accept writes until you configure its script token.
 Keep the token and raw run data private. See
-[Deploy the stats receiver](docs/guides/deploy-stats-receiver.md).
+[Deploy the Google Apps Script web app](docs/guides/deploy-google-apps-script-web-app.md).
 
 ## Documentation
 

@@ -1,7 +1,7 @@
 # Set up the OBS overlay
 
 Display stream-safe aggregate statistics as an OBS browser source. If you are
-setting up Relay delivery as well, [deploy the stats receiver](deploy-stats-receiver.md)
+setting up Relay delivery as well, [deploy the Google Apps Script web app](deploy-google-apps-script-web-app.md)
 first. OBS reads the display spreadsheet, not the receiver endpoint.
 
 ## Setup

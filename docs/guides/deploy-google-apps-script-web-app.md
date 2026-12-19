@@ -1,4 +1,4 @@
-# Deploy the stats receiver
+# Deploy the Google Apps Script web app
 
 Configure the Apps Script web app to receive LCStats Relay statistics and write them to Google Sheets.
 
