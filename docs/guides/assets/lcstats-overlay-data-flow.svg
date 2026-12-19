@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1036" height="546"
      viewBox="0 0 1036 546" role="img" aria-labelledby="title desc">
   <title id="title">LCStats Overlay setup at a glance</title>
-  <desc id="desc">When a day ends in Lethal Company, the LCStatsTracker mod sends
-    stats to LCStats Relay. Relay saves a copy to the local archive before sending
-    the stats to the Google Apps Script web app. The web app adds a row to the run
-    log. Calculate statistics from the run log and put the results on the Value
-    sheet. OBS reads that sheet and displays the statistics on stream.</desc>
+  <desc id="desc">On your Game PC, the LCStatsTracker mod sends stats to
+    LCStats Relay at the end of each day. Relay saves a copy on that PC before
+    sending the stats to the Apps Script web app in your Google Account. The
+    web app adds a row to the Google Sheets run log. Statistics calculated from
+    those rows go on the Value sheet. OBS on your Stream PC reads that sheet
+    and displays the statistics on stream.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0 0 8 4 0 8Z" fill="#466783"/>
@@ -13,11 +14,18 @@
   </defs>
   <rect width="1036" height="546" rx="18" fill="#f3f6fa"/>
 
+  <!-- Environment boundaries; arrows between them show where stats travel. -->
+  <g stroke="#adbdcd" stroke-width="1.5">
+    <rect x="13" y="15" width="256" height="477" rx="16" fill="#e9f0f8"/>
+    <rect x="342" y="171" width="394" height="361" rx="16" fill="#e9f3ed"/>
+    <rect x="780" y="301" width="243" height="231" rx="16" fill="#eef0f8"/>
+  </g>
+
   <g font-family="system-ui, sans-serif" fill="#20384e">
-    <g fill="#425d74" font-size="15" font-weight="700">
-      <text x="26" y="37">Play and collect</text>
-      <text x="355" y="37">Save and calculate</text>
-      <text x="793" y="37">Display on stream</text>
+    <g fill="#243e55" font-size="18" font-weight="700">
+      <text x="26" y="42">Your Game PC</text>
+      <text x="355" y="199">Your Google Account</text>
+      <text x="793" y="329">Your Stream PC</text>
     </g>
 
     <!-- Game and Relay, with the local archive as a separate branch. -->
