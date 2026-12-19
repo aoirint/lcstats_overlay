@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="724"
-     viewBox="0 0 1036 724" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="667"
+     viewBox="0 0 1036 667" role="img" aria-labelledby="title desc">
   <title id="title">LCStats Overlay setup at a glance</title>
   <desc id="desc">On your Game PC, the LCStatsTracker mod sends stats to
     LCStats Relay at the end of each day. Relay saves a file for each day on that PC before
@@ -12,7 +12,7 @@
       <path d="M0 0 8 4 0 8Z" fill="#466783"/>
     </marker>
   </defs>
-  <rect width="1036" height="724" rx="18" fill="#f3f6fa"/>
+  <rect width="1036" height="667" rx="18" fill="#f3f6fa"/>
 
   <!-- Environment boundaries; arrows between them show where stats travel. -->
   <g stroke="#adbdcd" stroke-width="1.5">
@@ -166,35 +166,9 @@
       <text x="67" y="313">Configure</text>
       <text x="172" y="313">Connect</text>
     </g>
-    <text x="26" y="631" font-size="17" font-weight="700">8. Check updates</text>
-    <g fill="#fff" stroke="#adbdcd">
-      <rect x="26" y="647" width="230" height="60" rx="9"/>
-      <rect x="355" y="647" width="368" height="60" rx="9"/>
-      <rect x="793" y="647" width="217" height="60" rx="9"/>
-    </g>
-    <g fill="#dce8f6">
-      <rect x="37" y="656" width="34" height="20" rx="9"/>
-      <rect x="366" y="656" width="34" height="20" rx="9"/>
-      <rect x="804" y="656" width="34" height="20" rx="9"/>
-    </g>
-    <g font-size="11" font-weight="700" text-anchor="middle">
-      <text x="54" y="670">8-1</text>
-      <text x="383" y="670">8-2</text>
-      <text x="821" y="670">8-3</text>
-    </g>
-    <g font-size="14" font-weight="700">
-      <text x="79" y="671">Local archive files</text>
-      <text x="408" y="671">Run sheet</text>
-      <text x="846" y="671">OBS preview</text>
-    </g>
-    <g font-size="12">
-      <text x="79" y="692">Confirm a new JSON file</text>
-      <text x="408" y="692">Confirm a new row</text>
-      <text x="846" y="692">Copy values and check OBS</text>
-    </g>
-    <g fill="none" stroke="#466783" stroke-width="2" marker-end="url(#arrow)">
-      <path d="M268 677H343"/>
-      <path d="M735 677H781"/>
-    </g>
+    <rect x="320" y="613" width="396" height="38" rx="9" fill="#fff" stroke="#adbdcd"/>
+    <circle cx="343" cy="632" r="10" fill="#dce8f6" stroke="#a9bfd6"/>
+    <text x="343" y="636" font-size="11" font-weight="700" text-anchor="middle">8</text>
+    <text x="361" y="637" font-size="15" font-weight="600">Check the archive, Run sheet, and OBS</text>
   </g>
 </svg>

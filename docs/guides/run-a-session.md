@@ -23,10 +23,18 @@ LCStatsTracker sends that day's stats to Relay at the end of the day.
 
 ## 8. Check the saved stats and update the overlay
 
-- Open the `archive` folder under Relay's local save directory. Check that a
-  new `.json` file appeared in the date folder.
-- Open the run spreadsheet. Check that the run sheet has a new row and that
-  the summary formulas include it.
-- Copy the four calculated values into column B of the display spreadsheet's
-  `Value` tab, next to their matching keys. Check that the
-  OBS preview updates to match.
+### 8-1. Check the local archive
+
+Open the `archive` folder under Relay's local save directory. Check that a new
+`.json` file appeared in the date folder.
+
+### 8-2. Check the run sheet
+
+Open the run spreadsheet. Check that the run sheet has a new row and that the
+summary formulas include it.
+
+### 8-3. Update and check OBS
+
+Copy the four calculated values into column B of the display spreadsheet's
+`Value` tab, next to their matching keys. Check that the OBS preview updates
+to match.
