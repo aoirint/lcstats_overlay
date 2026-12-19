@@ -1,38 +1,32 @@
 # LCStats Overlay
 
-A reference Google Sheets integration for
-[LCStats Relay](https://github.com/aoirint/lcstats_relay), with an OBS browser
-source overlay for the resulting statistics.
+Display Lethal Company run statistics in OBS. The Apps Script receiver writes
+stats from [LCStats Relay](https://github.com/aoirint/lcstats_relay) to Google
+Sheets, and the browser source displays the values in the `Value` sheet.
 
-## LCStatsTracker
+## Set up the overlay
 
-LCStatsTracker is the Lethal Company mod that supplies statistics for this
-integration. Get it from [Thunderstore](https://thunderstore.io/c/lethal-company/p/MikuOreo/LCStatsTracker/)
-and find its source on [GitHub](https://github.com/MakuAureo/LCStatsTracker).
+Install [LCStatsTracker](https://thunderstore.io/c/lethal-company/p/MikuOreo/LCStatsTracker/)
+and [LCStats Relay](https://github.com/aoirint/lcstats_relay) before configuring the
+receiver.
 
-## Role in the integration
-
-This repository provides the receiver and presentation side of the example:
-
-- `code.gs`: an Apps Script web app that accepts LCStats Relay statistics and
-  writes them into Google Sheets.
-- Spreadsheet layout and formulas: calculate the values shown on stream.
-- `index.html`: an OBS browser source that reads the `Value` sheet.
-
-LCStats Relay receives data from LCStatsTracker, archives it locally and sends
-it to the configured receiver. Start with this implementation when setting up
-Google Sheets delivery. Alternative receivers must follow
-[Relay's delivery contract](https://github.com/aoirint/lcstats_relay/blob/main/docs/architecture/relay-output.md#google-sheets-through-google-apps-script).
+1. [Deploy the stats receiver](docs/guides/deploy-stats-receiver.md). Prepare
+   the destination sheet, deploy the Apps Script web app, and configure Relay
+   with the deployment URL and token. Check that a relayed run adds a row.
+2. [Set up the OBS overlay](docs/guides/set-up-obs-overlay.md). Put stream-safe
+   totals in a separate spreadsheet, add the browser source, and check that OBS
+   shows those values.
 
 ## Apps Script Ingestion Security
 
-The receiver requires a configured script token before accepting writes. Follow
-[Deploy the stats receiver](docs/guides/deploy-stats-receiver.md) to configure it.
+The receiver will not accept writes until you configure its script token.
+Keep the token and raw run data private. See
+[Deploy the stats receiver](docs/guides/deploy-stats-receiver.md).
 
 ## Documentation
 
-- [Set up the OBS overlay](docs/guides/set-up-obs-overlay.md)
-- [Documentation index](docs/README.md)
+See the [documentation index](docs/README.md) for delivery contracts and
+maintenance procedures.
 
 ## Third-Party Software
 

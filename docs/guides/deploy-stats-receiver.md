@@ -2,6 +2,24 @@
 
 Configure the Apps Script web app to receive LCStats Relay statistics and write them to Google Sheets.
 
+> [!IMPORTANT]
+> The current receiver calls `getActiveSpreadsheet()` to find the destination.
+> [Google documents that this method is unavailable in a deployed web app](https://developers.google.com/apps-script/guides/bound#special_methods).
+> A fresh deployment needs the receiver to open the destination explicitly
+> before you can verify data delivery.
+
+## Prepare the destination
+
+Create a private spreadsheet with a `Config` tab and a tab for incoming runs.
+Set `Config!B1` to the exact name of the run tab. Use these headers in its first
+row, in order:
+
+| A | B | C | D | E | F | G | H | I | J | K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Quota Number | Day | Moon | Collected | Total | Gift Extra | Lost | Sold | New Quota | Received At | Json |
+
+Keep this spreadsheet private. It contains the full payload from Relay.
+
 ## Configure and deploy
 
 `code.gs` accepts game-stat POSTs through an Apps Script web app.
@@ -25,3 +43,9 @@ Use a versioned `/exec` deployment for normal operation.
 
 See Google's [Web Apps guide](https://developers.google.com/apps-script/guides/web) and
 [Properties Service guide](https://developers.google.com/apps-script/guides/properties) for deployment and property details.
+
+## Verify delivery
+
+Send a run through LCStats Relay and check that the configured run tab gains a
+row. Once delivery works, [set up the OBS overlay](set-up-obs-overlay.md) with a
+separate spreadsheet that contains only stream-safe aggregate values.

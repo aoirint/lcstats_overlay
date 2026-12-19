@@ -1,12 +1,16 @@
 # Set up the OBS overlay
 
-Configure the spreadsheet and display its aggregate statistics as an OBS browser source.
+Display stream-safe aggregate statistics as an OBS browser source. If you are
+setting up Relay delivery as well, [deploy the stats receiver](deploy-stats-receiver.md)
+first. OBS reads the display spreadsheet, not the receiver endpoint.
 
 ## Setup
 
-1. Copy `config.example.json` to `config.json`.
-2. Replace `YOUR_SPREADSHEET_ID_HERE` with your Google Spreadsheet ID.
-3. Make sure the spreadsheet is readable by OBS:
+1. Set up the [`Value` sheet](#spreadsheet-format) in a separate spreadsheet that
+   contains only values you intend to show on stream.
+2. Copy `config.example.json` to `config.json` and replace
+   `YOUR_SPREADSHEET_ID_HERE` with the display spreadsheet ID.
+3. Make sure the display spreadsheet is readable by OBS:
    - Share it with "Anyone with the link can view", or
    - Publish it to the web.
 
@@ -63,9 +67,14 @@ Then use:
 http://localhost:8000/index.html
 ```
 
+Check in the OBS preview that the overlay shows the same values as the `Value`
+sheet before going live.
+
 ## Spreadsheet Functions
 
-These formulas expect the run sheet columns to be:
+Use these formulas in the private spreadsheet that holds the run history.
+Copy only the resulting aggregate values to the display spreadsheet. These
+formulas expect the following run sheet columns:
 
 | Column | Value |
 | --- | --- |
