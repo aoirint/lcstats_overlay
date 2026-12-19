@@ -108,9 +108,9 @@
       <text x="152" y="195">Send stats</text>
       <text x="152" y="324">Save stats</text>
       <text x="303" y="244" text-anchor="middle">Send stats</text>
-      <text x="550" y="324">Save run</text>
-      <text x="518" y="420" text-anchor="middle">Calculate<tspan x="518" dy="14">stats</tspan></text>
-      <text x="756" y="420" text-anchor="middle">Display<tspan x="756" dy="14">stats</tspan></text>
+      <text x="550" y="324">Save stats</text>
+      <text x="518" y="420" text-anchor="middle">Calculate<tspan x="518" dy="14">values</tspan></text>
+      <text x="756" y="420" text-anchor="middle">Display<tspan x="756" dy="14">values</tspan></text>
     </g>
   </g>
 </svg>
