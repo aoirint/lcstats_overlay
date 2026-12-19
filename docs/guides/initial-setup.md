@@ -109,8 +109,9 @@ run spreadsheet.
 When Google Sheets prompts you, select **Allow access**. The four labels and
 their calculated values appear in columns A and B.
 
-Set the display spreadsheet to **Anyone with the link > Viewer**. Keep the
-run spreadsheet set to **Restricted**. Share only the display spreadsheet's URL.
+Set **General access** on the display spreadsheet to
+**Anyone with the link > Viewer** so OBS can read it. Keep the run spreadsheet
+set to **Restricted**. Do not post either spreadsheet URL publicly.
 
 Save the display spreadsheet ID for step 4.
 
