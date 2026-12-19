@@ -19,13 +19,14 @@ Keep this spreadsheet private. It contains the full payload from Relay.
 `code.gs` accepts game-stat POSTs through an Apps Script web app.
 Every request requires the `LCSTATS_TOKEN` script property; the endpoint refuses all writes until it is configured.
 
-1. Open the Apps Script project that contains `code.gs`.
+1. In the spreadsheet that contains the run tab, open **Extensions > Apps Script**.
+   Copy [`code.gs`](../../code.gs) into the project and save.
 2. In **Project Settings**, add a Script property named `LCSTATS_TOKEN`.
    Set it to a long, randomly generated value.
 3. Deploy the script as a web app from **Deploy > New deployment > Web app**.
    Select the execution identity that has access to the destination spreadsheet.
-4. In LCStats Relay, open GAS Auth and set the deployment's `/exec` URL and the
-   same token. Relay sends the token as a `token` query parameter.
+4. Copy the deployment's `/exec` URL. Keep the URL and token for
+   [configuring Relay](set-up-lcstats-overlay.md#4-start-and-configure-lcstats-relay).
 
 Apps Script web-app access and execution identity are separate deployment settings.
 If the sender cannot authenticate with Google, the web app may need anonymous
@@ -43,7 +44,6 @@ See Google's [Web Apps guide](https://developers.google.com/apps-script/guides/w
 > [Google does not guarantee this behavior for web apps](https://developers.google.com/apps-script/guides/bound#special_methods),
 > so it may stop working.
 
-## Continue to OBS
+## Continue setup
 
-[Set up the OBS overlay](set-up-obs-overlay.md) with a separate spreadsheet that
-contains only stream-safe aggregate values.
+Next, [start Lethal Company with LCStatsTracker](set-up-lcstats-overlay.md#3-start-lethal-company-with-lcstatstracker).
