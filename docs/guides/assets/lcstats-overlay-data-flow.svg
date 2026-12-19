@@ -4,7 +4,7 @@
   <desc id="desc">LCStatsTracker runs as a mod inside Lethal Company. The mod
     sends game stats to LCStats Relay at the end of each day. Relay sends them
     to Google Apps Script.
-    Apps Script saves each run to Google Sheets. The Value sheet shows totals calculated
+    Apps Script saves each run to Google Sheets. The Value sheet shows statistics calculated
     from the run log. The OBS browser source reads those values.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
@@ -14,7 +14,7 @@
   <rect width="840" height="408" rx="18" fill="#f2f6fb"/>
   <g fill="#3d566d" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
     <text x="20" y="31">COLLECT AND SEND STATS</text>
-    <text x="20" y="234">PREPARE AND DISPLAY TOTALS</text>
+    <text x="20" y="234">CALCULATE AND DISPLAY STATS</text>
   </g>
 
   <g fill="#fff" stroke="#afc5d8" stroke-width="1.5">
@@ -57,18 +57,25 @@
     <text x="636" y="145" fill="#172b41">Google Sheets run log</text>
   </g>
 
-  <!-- Illustration of the overlay drawn on a scene. -->
-  <rect x="32" y="281" width="184" height="94" rx="6" fill="#172d43"/>
-  <path d="M32 347L64 325 98 345 146 316 184 333 216 307V369H32Z" fill="#294962"/>
-  <rect x="40" y="307" width="168" height="47" rx="5" fill="#152638" fill-opacity=".84"/>
-  <g fill="#fff2f6" stroke="#933354" stroke-width="1.1" paint-order="stroke fill"
-     font-family="monospace" font-weight="700" text-anchor="middle">
-    <text x="68" y="325" font-size="9">SHIP TOTAL</text>
-    <text x="124" y="325" font-size="9">AVG/MED</text>
-    <text x="181" y="325" font-size="9">CLEAR</text>
-    <text x="68" y="343" font-size="13">1234</text>
-    <text x="124" y="343" font-size="13">200/200</text>
-    <text x="181" y="343" font-size="13">58.3 %</text>
+  <!-- The same values shown as an overlay on a scene. -->
+  <rect x="32" y="281" width="184" height="94" rx="6" fill="#f6fbff" stroke="#bdcddc"/>
+  <path d="M33 348L68 321 112 353 150 329 184 350 215 326V368Q215 374 209 374H39Q33 374 33 368Z"
+        fill="#d9e7e1"/>
+  <path d="M33 366L73 352 120 371 167 355 215 365V368Q215 374 209 374H39Q33 374 33 368Z"
+        fill="#bfcfc6"/>
+  <rect x="39" y="291" width="170" height="48" rx="6" fill="#fff" stroke="#d2dde6"/>
+  <path d="M94 298V331M151 298V331" stroke="#e3e9ef"/>
+  <g fill="#4a3e55" font-family="system-ui, sans-serif" font-size="8.5"
+     font-weight="700" text-anchor="middle">
+    <text x="67" y="306">SHIP TOTAL</text>
+    <text x="122" y="306">AVG / MED</text>
+    <text x="180" y="306">CLEAR</text>
+  </g>
+  <g fill="#632f4a" font-family="monospace" font-size="13"
+     font-weight="700" text-anchor="middle">
+    <text x="67" y="326">1234</text>
+    <text x="122" y="326">200/200</text>
+    <text x="180" y="326">58.3 %</text>
   </g>
 
   <!-- Sheet previews show a run row versus the key/value layout read by OBS. -->
@@ -100,7 +107,7 @@
     <text x="270" y="132">Game stats</text>
     <text x="568" y="132">Run stats</text>
     <text x="705" y="220" text-anchor="end">Save run</text>
-    <text x="272" y="319">Show totals</text>
-    <text x="568" y="319">Calculate totals</text>
+    <text x="272" y="319">Display stats</text>
+    <text x="568" y="319">Calculate stats</text>
   </g>
 </svg>
