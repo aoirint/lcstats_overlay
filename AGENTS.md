@@ -8,16 +8,17 @@ directly.
 
 - Keep this unpublished APM project at `version: 0.0.0` until its distribution
   and versioning design is explicitly decided.
-- Use APM CLI 0.35.0 for lock operations.
-- A maintainer may explicitly waive the normal seven-day wait for a directly
-  selected `aoirint/skills` main commit. Record the waiver and exact
-  full commit SHA in the pull request.
+- For lock operations, use the APM CLI pinned in
+  [repository source checks](.github/actions/check-repository-source/action.yml).
+- A maintainer may waive the normal seven-day wait for a directly selected
+  `aoirint/skills` main commit. Record the exact waiver once in the existing
+  [third-party notice](THIRD_PARTY_NOTICES.md#aoirintskills).
 - That waiver applies only to the direct `aoirint/skills` commit selection. It
   does not cover dependencies of `aoirint/skills`; review those dependencies
   and enforce their cooldown independently.
 - To update Skills, review source and license changes, update the full commit
   pins in `apm.yml`, and preserve exact owned outputs before rebuilding the
-  ledger with APM 0.35.0. Complete and review the ledger with `apm install`,
+  ledger with the pinned CLI. Complete and review it with `apm install --no-frozen`,
   verify with `apm install --frozen` and `apm audit --ci`, then commit the manifest,
   lockfile, notices, and generated `.agents/skills/` changes together.
 

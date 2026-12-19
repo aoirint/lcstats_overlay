@@ -6,7 +6,9 @@ runtime.
 
 Apply the seven-day cooldown when updating workflow dependencies. Preserve
 immutable action pins and update their version comments together.
-Use APM CLI 0.35.0 for shared Skill updates. See the
+Use the APM CLI pinned in the
+[repository source checks](../../.github/actions/check-repository-source/action.yml)
+for shared Skill updates. See the
 [APM manifest](../../apm.yml), [lockfile](../../apm.lock.yaml), and
 [third-party notices](../../THIRD_PARTY_NOTICES.md).
 These dependency updates do not redeploy Apps Script or change the OBS source.
