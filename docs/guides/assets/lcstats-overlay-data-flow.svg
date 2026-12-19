@@ -126,7 +126,7 @@
   <g fill="#35546f" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
     <text x="270" y="132">Send stats</text>
     <text x="568" y="132">Forward stats</text>
-    <text x="409" y="210" text-anchor="end">Archive stats</text>
+    <text x="409" y="210" text-anchor="end">Save stats</text>
     <text x="705" y="210" text-anchor="end">Save run</text>
     <text x="272" y="479">Display stats</text>
     <text x="611" y="479">Calculate stats</text>
