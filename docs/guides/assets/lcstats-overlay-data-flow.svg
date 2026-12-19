@@ -67,7 +67,7 @@
       <text x="211.5" y="444">JSON</text>
     </g>
 
-    <rect x="462" y="118" width="214" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
+    <rect x="474" y="118" width="190" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
     <text x="569" y="146" font-size="16" font-weight="600" text-anchor="middle">Deploy as a web app</text>
     <path d="M569 162V216" fill="none" stroke="#8399ac" stroke-width="1.2"/>
 
