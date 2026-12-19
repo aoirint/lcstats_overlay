@@ -67,8 +67,10 @@
       <text x="211.5" y="444">JSON</text>
     </g>
 
-    <rect x="504" y="118" width="192" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
-    <text x="600" y="146" font-size="16" font-weight="600" text-anchor="middle">Deploy as a web app</text>
+    <rect x="445" y="118" width="248" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
+    <rect x="465" y="129" width="44" height="22" rx="10" fill="#dce8f6"/>
+    <text x="487" y="144" text-anchor="middle" font-size="12" font-weight="700">You</text>
+    <text x="598" y="146" font-size="16" font-weight="600" text-anchor="middle">Deploy as a web app</text>
     <path d="M600 162V216" fill="none" stroke="#8399ac" stroke-width="1.2"/>
 
     <!-- Apps Script and the two Sheets tables. -->
@@ -101,7 +103,9 @@
     </g>
 
     <path d="M600 519V554" fill="none" stroke="#8399ac" stroke-width="1.2"/>
-    <rect x="393" y="554" width="350" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
+    <rect x="340" y="554" width="398" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
+    <rect x="360" y="565" width="44" height="22" rx="10" fill="#dce8f6"/>
+    <text x="382" y="580" text-anchor="middle" font-size="12" font-weight="700">You</text>
     <text x="568" y="582" font-size="16" font-weight="600" text-anchor="middle">Create the Run sheet and the Value sheet</text>
 
     <!-- The OBS preview uses the same values as the Value sheet. -->
