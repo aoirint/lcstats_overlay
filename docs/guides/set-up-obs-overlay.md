@@ -67,6 +67,8 @@ Then use:
 http://localhost:8000/index.html
 ```
 
+## Check the display
+
 Check in the OBS preview that the overlay shows the same values as the `Value`
 sheet before going live.
 

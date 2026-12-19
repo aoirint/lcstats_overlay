@@ -6,16 +6,16 @@ Sheets, and the browser source displays the values in the `Value` sheet.
 
 ## Set up the overlay
 
-Install [LCStatsTracker](https://thunderstore.io/c/lethal-company/p/MikuOreo/LCStatsTracker/)
-and [LCStats Relay](https://github.com/aoirint/lcstats_relay) before configuring the
-receiver.
-
-1. [Deploy the stats receiver](docs/guides/deploy-stats-receiver.md). Prepare
+1. [Install LCStats Relay](https://github.com/aoirint/lcstats_relay). Install
+   [LCStatsTracker](https://thunderstore.io/c/lethal-company/p/MikuOreo/LCStatsTracker/)
+   to supply game statistics to Relay.
+2. [Deploy the stats receiver](docs/guides/deploy-stats-receiver.md). Prepare
    the destination sheet, deploy the Apps Script web app, and configure Relay
-   with the deployment URL and token. Check that a relayed run adds a row.
-2. [Set up the OBS overlay](docs/guides/set-up-obs-overlay.md). Put stream-safe
-   totals in a separate spreadsheet, add the browser source, and check that OBS
-   shows those values.
+   with the deployment URL and token.
+3. [Set up the OBS overlay](docs/guides/set-up-obs-overlay.md). Put stream-safe
+   totals in a separate spreadsheet and add the browser source.
+4. [Check the display in OBS](docs/guides/set-up-obs-overlay.md#check-the-display).
+   Confirm the preview matches the values in the display spreadsheet.
 
 ## Apps Script Ingestion Security
 

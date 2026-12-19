@@ -44,8 +44,7 @@ Use a versioned `/exec` deployment for normal operation.
 See Google's [Web Apps guide](https://developers.google.com/apps-script/guides/web) and
 [Properties Service guide](https://developers.google.com/apps-script/guides/properties) for deployment and property details.
 
-## Verify delivery
+## Continue to OBS
 
-Send a run through LCStats Relay and check that the configured run tab gains a
-row. Once delivery works, [set up the OBS overlay](set-up-obs-overlay.md) with a
-separate spreadsheet that contains only stream-safe aggregate values.
+[Set up the OBS overlay](set-up-obs-overlay.md) with a separate spreadsheet that
+contains only stream-safe aggregate values.
