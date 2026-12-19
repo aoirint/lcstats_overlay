@@ -187,10 +187,11 @@ value: average and clear-rate formulas exclude `71 Gordion`.
 ### OBS preview
 
 The preview shows the values from the display spreadsheet's `Value` tab.
-If it still shows the sample values, check that you copied the new summary
-values into column B and that `config.json` points to the display spreadsheet
-you edited. If the preview is blank or shows an error, check the `Value` tab
-name, the keys in column A, and the display spreadsheet's viewer sharing.
+If it still shows the sample values, check whether column B has changed and
+whether `config.json` points to the right display spreadsheet. The overlay does
+not transfer values from `Summary` to `Value`. If the preview is blank or shows
+an error, check the `Value` tab name, the keys in column A, and the display
+spreadsheet's viewer sharing.
 For a `CONFIG ERROR`, check that `config.json` is valid JSON next to
 `index.html`; use [the local web server in step 4](#4-set-up-obs-studio) if
 OBS can't read it as a local file.
