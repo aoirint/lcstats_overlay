@@ -124,11 +124,6 @@ JSON and player data. Save the display spreadsheet ID for step 4.
 4. Copy the deployed URL ending in `/exec`. Keep it and the token for step 3.
    Keep the token private, and rotate it if its value or a URL containing it leaks.
 
-> [!NOTE]
-> The receiver uses `getActiveSpreadsheet()` to find the destination.
-> [Google does not guarantee this behavior for web apps](https://developers.google.com/apps-script/guides/bound#special_methods),
-> so it may stop working.
-
 ## 3. Install LCStatsTracker and configure LCStats Relay
 
 On the game PC, install the
