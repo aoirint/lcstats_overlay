@@ -54,6 +54,14 @@
     </g>
     <text x="74" y="408" font-size="13">Day 1 stats</text>
     <text x="74" y="445" font-size="13">Day 2 stats</text>
+    <g fill="#dce8f6">
+      <rect x="190" y="395" width="43" height="17" rx="8"/>
+      <rect x="190" y="432" width="43" height="17" rx="8"/>
+    </g>
+    <g fill="#385875" font-size="10" font-weight="700" text-anchor="middle">
+      <text x="211.5" y="407">JSON</text>
+      <text x="211.5" y="444">JSON</text>
+    </g>
 
     <!-- Apps Script and the two Sheets tables. -->
     <rect x="355" y="216" width="368" height="78" rx="12" fill="#fff" stroke="#bccbd9" stroke-width="1.5"/>
