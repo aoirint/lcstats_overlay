@@ -38,9 +38,10 @@ Use a versioned `/exec` deployment for normal operation.
 See Google's [Web Apps guide](https://developers.google.com/apps-script/guides/web) and
 [Properties Service guide](https://developers.google.com/apps-script/guides/properties) for deployment and property details.
 
-The receiver uses `getActiveSpreadsheet()` to find the destination.
-[Google does not guarantee this behavior for web apps](https://developers.google.com/apps-script/guides/bound#special_methods),
-so it may stop working.
+> [!NOTE]
+> The receiver uses `getActiveSpreadsheet()` to find the destination.
+> [Google does not guarantee this behavior for web apps](https://developers.google.com/apps-script/guides/bound#special_methods),
+> so it may stop working.
 
 ## Continue to OBS
 
