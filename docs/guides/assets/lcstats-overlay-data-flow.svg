@@ -3,14 +3,11 @@
   <title id="title">LCStats Overlay data flow</title>
   <desc id="desc">LCStatsTracker runs as a mod inside Lethal Company. The mod
     sends game stats to LCStats Relay, which sends them to Google Apps Script.
-    Apps Script saves each run to Google Sheets. The user copies aggregate
-    values to the Value sheet. The OBS browser source reads those values.</desc>
+    Apps Script saves each run to Google Sheets. The Value sheet shows totals calculated
+    from the run log. The OBS browser source reads those values.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0 0 8 4 0 8Z" fill="#416684"/>
-    </marker>
-    <marker id="manual-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-      <path d="M0 0 8 4 0 8Z" fill="#855017"/>
     </marker>
   </defs>
   <rect width="840" height="408" rx="18" fill="#f2f6fb"/>
@@ -95,15 +92,14 @@
     <path d="M205 143H312"/>
     <path d="M525 143H608"/>
     <path d="M716 185V244"/>
+    <path d="M611 330H528"/>
     <path d="M315 330H232"/>
   </g>
-  <path d="M611 330H528" fill="none" stroke="#855017" stroke-width="2"
-        stroke-dasharray="4 3" marker-end="url(#manual-arrow)"/>
   <g fill="#35546f" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
     <text x="270" y="132">Game stats</text>
     <text x="568" y="132">Run stats</text>
     <text x="705" y="220" text-anchor="end">Save run</text>
     <text x="272" y="319">Show totals</text>
-    <text x="568" y="319" fill="#855017">Copy totals</text>
+    <text x="568" y="319">Calculate totals</text>
   </g>
 </svg>
