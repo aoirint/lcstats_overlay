@@ -6,8 +6,8 @@ Sheets, and the browser source displays the values in the `Value` sheet.
 
 ## For overlay users
 
-Follow [Set up LCStats Overlay](docs/guides/set-up-lcstats-overlay.md) to go from
-installing Relay to seeing your stats in OBS.
+Follow [Initial setup](docs/guides/initial-setup.md) once, then
+[run a session](docs/guides/run-a-session.md) to show your stats in OBS.
 
 ## Apps Script Ingestion Security
 

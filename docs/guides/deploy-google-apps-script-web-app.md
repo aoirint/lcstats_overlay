@@ -26,7 +26,7 @@ Every request requires the `LCSTATS_TOKEN` script property; the endpoint refuses
 3. Deploy the script as a web app from **Deploy > New deployment > Web app**.
    Select the execution identity that has access to the destination spreadsheet.
 4. Copy the deployment's `/exec` URL. Keep the URL and token for
-   [configuring Relay](set-up-lcstats-overlay.md#4-start-and-configure-lcstats-relay).
+   [configuring Relay](initial-setup.md#3-launch-and-configure-lcstats-relay).
 
 Apps Script web-app access and execution identity are separate deployment settings.
 If the sender cannot authenticate with Google, the web app may need anonymous
@@ -46,4 +46,4 @@ See Google's [Web Apps guide](https://developers.google.com/apps-script/guides/w
 
 ## Continue setup
 
-Next, [start Lethal Company with LCStatsTracker](set-up-lcstats-overlay.md#3-start-lethal-company-with-lcstatstracker).
+Next, [launch and configure LCStats Relay](initial-setup.md#3-launch-and-configure-lcstats-relay).

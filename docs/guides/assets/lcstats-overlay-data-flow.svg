@@ -43,7 +43,7 @@
     <rect x="42" y="267" width="198" height="26" rx="5" fill="#e7eff8"/>
     <path d="M0 0H7L11 4V16H0ZM7 0V4H11" transform="translate(52 272)" fill="none" stroke="#466783" stroke-linejoin="round"/>
     <text x="71" y="285" font-family="monospace" font-size="15" font-weight="600">lcstats-relay.exe</text>
-    <text x="42" y="108" font-size="14">Day ended · Quota 1, Day 2</text>
+    <text x="65" y="108" font-size="14">Day ended · Quota 1, Day 2</text>
     <rect x="42" y="124" width="198" height="32" rx="6" fill="#e7eef7"/>
     <text x="54" y="145" font-size="14" font-weight="700">LCStatsTracker</text>
     <rect x="190" y="130" width="40" height="20" rx="9" fill="#d1e1f1"/>
@@ -68,8 +68,8 @@
     </g>
 
     <rect x="445" y="118" width="248" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
-    <rect x="465" y="129" width="44" height="22" rx="10" fill="#dce8f6"/>
-    <text x="487" y="144" text-anchor="middle" font-size="12" font-weight="700">You</text>
+    <rect x="459" y="129" width="56" height="22" rx="10" fill="#dce8f6"/>
+    <text x="487" y="144" text-anchor="middle" font-size="12" font-weight="700">2 · You</text>
     <text x="598" y="146" font-size="16" font-weight="600" text-anchor="middle">Deploy as a web app</text>
     <path d="M600 162V216" fill="none" stroke="#8399ac" stroke-width="1.2"/>
 
@@ -104,8 +104,8 @@
 
     <path d="M600 519V554" fill="none" stroke="#8399ac" stroke-width="1.2"/>
     <rect x="340" y="554" width="398" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
-    <rect x="360" y="565" width="44" height="22" rx="10" fill="#dce8f6"/>
-    <text x="382" y="580" text-anchor="middle" font-size="12" font-weight="700">You</text>
+    <rect x="354" y="565" width="56" height="22" rx="10" fill="#dce8f6"/>
+    <text x="382" y="580" text-anchor="middle" font-size="12" font-weight="700">1 · You</text>
     <text x="568" y="582" font-size="16" font-weight="600" text-anchor="middle">Create the Run sheet and the Value sheet</text>
 
     <!-- The OBS preview uses the same values as the Value sheet. -->
@@ -144,6 +144,29 @@
       <text x="550" y="329">Save stats</text>
       <text x="518" y="420" text-anchor="middle">Calculate<tspan x="518" dy="14">values</tspan></text>
       <text x="756" y="420" text-anchor="middle">Display<tspan x="756" dy="14">values</tspan></text>
+    </g>
+
+
+    <!-- Step numbers match Initial setup and Run a session. -->
+    <g fill="#dce8f6" stroke="#a9bfd6" stroke-width="1">
+      <circle cx="229" cy="79" r="10"/>
+      <circle cx="204" cy="233" r="10"/>
+      <circle cx="232" cy="233" r="10"/>
+      <circle cx="991" cy="369" r="10"/>
+      <circle cx="49" cy="104" r="10"/>
+      <circle cx="229" cy="369" r="10"/>
+      <circle cx="475" cy="401" r="10"/>
+      <circle cx="756" cy="474" r="10"/>
+    </g>
+    <g fill="#20384e" font-size="11" font-weight="700" text-anchor="middle">
+      <text x="229" y="83">5</text>
+      <text x="204" y="237">3</text>
+      <text x="232" y="237">6</text>
+      <text x="991" y="373">4</text>
+      <text x="49" y="108">7</text>
+      <text x="229" y="373">8</text>
+      <text x="475" y="405">8</text>
+      <text x="756" y="478">8</text>
     </g>
   </g>
 </svg>
