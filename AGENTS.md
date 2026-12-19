@@ -21,25 +21,11 @@ directly.
   verify with `apm install --frozen` and `apm audit --ci`, then commit the manifest,
   lockfile, notices, and generated `.agents/skills/` changes together.
 
-## Markdown Checks
+## Documentation
 
-Use pnpm 11 or newer. Keep the exact package pin and all fail-closed cooldown
-settings when reproducing the Markdown check locally:
-
-```shell
-pnpm \
-  --config.minimumReleaseAge=10080 \
-  --config.minimumReleaseAgeStrict=true \
-  --config.minimumReleaseAgeIgnoreMissingTime=false \
-  --config.minimumReleaseAgeExclude= \
-  dlx markdownlint-cli2@0.22.0 \
-  --config .markdownlint-cli2.yaml \
-  '**/*.md'
-```
-
-Add `--fix` after the package version to apply supported automatic fixes, then
-run the normal command again. Some rules, including prose line length, still
-require a meaning-preserving manual edit.
+Use the [documentation index](docs/README.md) to find the owning guide or
+maintenance procedure. Run the [Markdown check](docs/operations/maintain-dependencies.md#check-markdown)
+after editing documentation.
 
 ## Pull Request Merges
 
