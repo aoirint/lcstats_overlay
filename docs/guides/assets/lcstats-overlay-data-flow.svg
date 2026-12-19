@@ -58,7 +58,7 @@
     <!-- Apps Script and the two Sheets tables. -->
     <rect x="355" y="216" width="368" height="78" rx="12" fill="#fff" stroke="#bccbd9" stroke-width="1.5"/>
     <text x="371" y="245" font-size="18" font-weight="700">Google Apps Script</text>
-    <text x="371" y="272" font-family="monospace" font-size="14">code.gs</text>
+    <text x="371" y="272" font-size="14">Deploy <tspan font-family="monospace">code.gs</tspan> as a web app</text>
     <rect x="355" y="346" width="368" height="173" rx="12" fill="#fff" stroke="#a9c5b9" stroke-width="1.5"/>
     <text x="371" y="375" font-size="18" font-weight="700">Google Sheets</text>
 
