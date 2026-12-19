@@ -67,11 +67,11 @@
       <text x="211.5" y="444">JSON</text>
     </g>
 
-    <rect x="415" y="118" width="248" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
-    <rect x="435" y="129" width="44" height="22" rx="10" fill="#dce8f6"/>
-    <text x="457" y="144" text-anchor="middle" font-size="12" font-weight="700">You</text>
-    <text x="568" y="146" font-size="16" font-weight="600" text-anchor="middle">Deploy as a web app</text>
-    <path d="M539 162V216" fill="none" stroke="#8399ac" stroke-width="1.2"/>
+    <rect x="445" y="118" width="248" height="44" rx="9" fill="#fff" stroke="#adbdcd"/>
+    <rect x="465" y="129" width="44" height="22" rx="10" fill="#dce8f6"/>
+    <text x="487" y="144" text-anchor="middle" font-size="12" font-weight="700">You</text>
+    <text x="598" y="146" font-size="16" font-weight="600" text-anchor="middle">Deploy as a web app</text>
+    <path d="M569 162V216" fill="none" stroke="#8399ac" stroke-width="1.2"/>
 
     <!-- Apps Script and the two Sheets tables. -->
     <rect x="355" y="216" width="368" height="78" rx="12" fill="#fff" stroke="#bccbd9" stroke-width="1.5"/>
