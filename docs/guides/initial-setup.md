@@ -167,11 +167,35 @@ Turn off **Local file** in the Browser Source and set its URL to
 
 ## 5. Verify your first session
 
-Follow [Run a session](run-a-session.md) for one day, including copying the
-summary values to the display spreadsheet. Then check:
+Follow [Run a session](run-a-session.md) for one day. Check each stage in
+order; the first one that fails narrows down where to look.
 
-- A new file for that day appears in the dated folder under Relay's local
-  `archive` directory.
-- The private run sheet has a new row for that day, and the `Summary` tab
-  includes the new run.
-- The OBS preview shows the values you entered in the `Value` tab.
+### Local archive
+
+A new JSON file appears in the dated folder under Relay's local `archive`
+directory. If it doesn't, check that LCStatsTracker was enabled and Relay was
+connected to the tracker URL before the day ended. If Relay received the stats,
+check which local save directory it uses and whether it can write there.
+
+### Run sheet and summary
+
+The private run sheet has a new row, and the `Summary` formulas include that
+run. If the JSON file exists but there's no row, check that Relay uses the
+deployed `/exec` URL and the token matches `LCSTATS_TOKEN`. Check Apps Script
+**Executions** for a failed request. If the run tab can't be found, check that
+`Config!B1` matches its name exactly.
+
+If the row exists but the summary looks wrong, check the formulas in
+`Summary!B1:B4` and the run sheet's column order. Not every run changes every
+value: average and clear-rate formulas exclude `71 Gordion`.
+
+### OBS preview
+
+The preview shows the values from the display spreadsheet's `Value` tab.
+If it still shows the sample values, check that you copied the new summary
+values into column B and that `config.json` points to the display spreadsheet
+you edited. If the preview is blank or shows an error, check the `Value` tab
+name, the keys in column A, and the display spreadsheet's viewer sharing.
+For a `CONFIG ERROR`, check that `config.json` is valid JSON next to
+`index.html`; use [the local web server in step 4](#4-set-up-obs-studio) if
+OBS can't read it as a local file.
